@@ -1,7 +1,10 @@
+
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
-import nodemailer from 'nodemailer';
+import { Resend } from 'resend';
 import prisma from '@/lib/prisma';
+
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const contactSchema = z.object({
   name: z.string().min(2),
@@ -36,21 +39,11 @@ export async function POST(request: NextRequest) {
     });
 
     // Send email notification
-    if (process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASSWORD) {
-      const transporter = nodemailer.createTransport({
-        host: process.env.SMTP_HOST,
-        port: parseInt(process.env.SMTP_PORT || '587'),
-        secure: false,
-        auth: {
-          user: process.env.SMTP_USER,
-          pass: process.env.SMTP_PASSWORD,
-        },
-      });
-
+    if (process.env.RESEND_API_KEY) {
       // Email to admin
-      await transporter.sendMail({
-        from: process.env.SMTP_FROM,
-        to: process.env.CONTACT_EMAIL,
+      await resend.emails.send({
+        from: 'BioLabData <onboarding@resend.dev>',
+        to: process.env.CONTACT_EMAIL || 'kalinpetangelov@gmail.com',
         subject: `Ново запитване от ${data.name}`,
         html: `
           <h2>Ново запитване от сайта</h2>
@@ -63,23 +56,6 @@ export async function POST(request: NextRequest) {
           <hr />
           <p><strong>Съобщение:</strong></p>
           <p>${data.message}</p>
-        `,
-      });
-
-      // Auto-reply to user
-      await transporter.sendMail({
-        from: process.env.SMTP_FROM,
-        to: data.email,
-        subject: 'Получихме вашето запитване - BioLabData',
-        html: `
-          <h2>Благодарим ви за запитването!</h2>
-          <p>Здравейте ${data.name},</p>
-          <p>Получихме вашето запитване и ще се свържем с вас до 24 часа.</p>
-          <p>С уважение,<br />Екипът на BioLabData</p>
-          <hr />
-          <p style="color: #666; font-size: 12px;">
-            Това е автоматичен отговор. Моля, не отговаряйте на този email.
-          </p>
         `,
       });
     }
