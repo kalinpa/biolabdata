@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
+import { buildPageMetadata } from '@/lib/seo';
 import { 
   BarChart3, 
   TrendingUp, 
@@ -19,10 +20,12 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: 'methods' });
 
-  return {
+  return buildPageMetadata({
+    locale,
+    path: '/methods',
     title: `${t('title')} | BioLabData`,
     description: t('subtitle'),
-  };
+  });
 }
 
 export default async function MethodsPage({
@@ -30,6 +33,7 @@ export default async function MethodsPage({
 }: {
   params: { locale: string };
 }) {
+  unstable_setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'methods' });
 
   const methodCategories = [

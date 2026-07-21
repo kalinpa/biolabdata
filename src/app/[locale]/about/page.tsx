@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
+import { buildPageMetadata } from '@/lib/seo';
 import { CheckCircle2, Target, Heart, Zap, Shield } from 'lucide-react';
 import CTASection from '@/components/sections/CTASection';
 
@@ -10,10 +11,12 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: 'about' });
 
-  return {
+  return buildPageMetadata({
+    locale,
+    path: '/about',
     title: `${t('title')} | BioLabData`,
     description: t('subtitle'),
-  };
+  });
 }
 
 export default async function AboutPage({
@@ -21,6 +24,7 @@ export default async function AboutPage({
 }: {
   params: { locale: string };
 }) {
+  unstable_setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'about' });
 
   const values = [

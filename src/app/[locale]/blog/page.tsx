@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
+import { buildPageMetadata } from '@/lib/seo';
 import { ArrowRight, Calendar } from 'lucide-react';
 import prisma from '@/lib/prisma';
 import { formatDate } from '@/lib/utils';
@@ -12,11 +13,16 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: 'blog' });
 
-  return {
+  return buildPageMetadata({
+    locale,
+    path: '/blog',
     title: `${t('title')} | BioLabData`,
     description: t('subtitle'),
-  };
+  });
 }
+
+// Refresh the post list at most once a minute
+export const revalidate = 60;
 
 async function getPosts() {
   try {
@@ -37,6 +43,7 @@ export default async function BlogPage({
 }: {
   params: { locale: string };
 }) {
+  unstable_setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'blog' });
   const posts = await getPosts();
 

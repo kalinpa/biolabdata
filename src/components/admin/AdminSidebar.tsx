@@ -7,7 +7,6 @@ import {
   LayoutDashboard,
   MessageSquare,
   FileText,
-  Settings,
   LogOut,
   Menu,
   X,
@@ -19,7 +18,6 @@ const navItems = [
   { href: '/admin/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/admin/inquiries', label: 'Запитвания', icon: MessageSquare },
   { href: '/admin/blog', label: 'Блог', icon: FileText },
-  { href: '/admin/settings', label: 'Настройки', icon: Settings },
 ];
 
 export default function AdminSidebar() {
