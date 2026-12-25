@@ -34,14 +34,16 @@ DATABASE_URL="postgresql://user:password@localhost:5432/biolabdata"
 NEXTAUTH_URL="https://biolabdata.com"
 NEXTAUTH_SECRET="генерирай-случаен-низ-тук"
 
-# Email (опционално, за notifications)
-SMTP_HOST="smtp.example.com"
-SMTP_PORT="587"
-SMTP_USER="your-email"
-SMTP_PASSWORD="your-password"
-SMTP_FROM="noreply@biolabdata.com"
-CONTACT_EMAIL="contact@biolabdata.com"
+# Email (опционално, за notifications) — Resend (https://resend.com)
+RESEND_API_KEY="re_..."
+EMAIL_FROM="BioLabData <noreply@biolabdata.com>"  # адрес от верифициран домейн в Resend
+CONTACT_EMAIL="contact@biolabdata.com"            # къде пристигат запитванията
+
+# Публичен URL на сайта (за sitemap, canonical, OpenGraph)
+NEXT_PUBLIC_SITE_URL="https://biolabdata.com"
 ```
+
+> ⚠️ Никога не комитвай `.env` в git — файлът е в `.gitignore`.
 
 **Генериране на NEXTAUTH_SECRET:**
 ```bash

@@ -1,14 +1,12 @@
 
 import { notFound } from 'next/navigation';
 import { NextIntlClientProvider } from 'next-intl';
-import { getMessages } from 'next-intl/server';
+import { getMessages, unstable_setRequestLocale } from 'next-intl/server';
 import { locales, type Locale } from '@/i18n';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import GoogleAnalytics from '@/components/GoogleAnalytics';
 import { Metadata } from 'next';
-
-export const dynamic = 'force-dynamic';
 
 export function generateMetadata({ params }: { params: { locale: string } }): Metadata {
   const isBg = params.locale === 'bg';
@@ -76,13 +74,13 @@ export default async function LocaleLayout({
     notFound();
   }
 
+  unstable_setRequestLocale(locale);
   const messages = await getMessages();
 
   return (
     <html lang={locale} suppressHydrationWarning>
       <head>
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-        <link rel="icon" href="/favicon.ico" sizes="any" />
         <meta name="google-site-verification" content="7NWWDPUceWJ0tPfV5LGzyfiE06SKcONC-2GftM3jLio" />
         <GoogleAnalytics />
       </head>

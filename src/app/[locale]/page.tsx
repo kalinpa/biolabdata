@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
+import { pageMetadata } from '@/lib/seo';
 import HeroSection from '@/components/sections/HeroSection';
 import FeaturesSection from '@/components/sections/FeaturesSection';
 import ServicesSection from '@/components/sections/ServicesSection';
@@ -14,19 +15,25 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: 'metadata' });
 
   return {
-    title: t('title'),
-    description: t('description'),
-    keywords: t('keywords'),
-    openGraph: {
+    ...pageMetadata({
+      locale,
+      path: '',
+      // Already contains "BioLabData", so skip the layout's title template
       title: t('title'),
       description: t('description'),
-      locale: locale === 'bg' ? 'bg_BG' : 'en_US',
-      type: 'website',
-    },
+      absoluteTitle: true,
+    }),
+    keywords: t('keywords'),
   };
 }
 
-export default function HomePage() {
+export default function HomePage({
+  params: { locale },
+}: {
+  params: { locale: string };
+}) {
+  unstable_setRequestLocale(locale);
+
   return (
     <>
       <HeroSection />

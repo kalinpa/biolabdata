@@ -1,10 +1,14 @@
-
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowLeft } from 'lucide-react';
+import { unstable_setRequestLocale } from 'next-intl/server';
 import prisma from '@/lib/prisma';
+import { pageMetadata } from '@/lib/seo';
+
+// Re-render at most once a minute so edits in the admin show up quickly
+export const revalidate = 60;
 
 interface Props {
   params: { locale: string; slug: string };
@@ -15,18 +19,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     where: { slug: params.slug },
   });
 
-  if (!post) return { title: 'Post Not Found' };
+  if (!post || !post.published) return { title: 'Post Not Found' };
 
   const title = params.locale === 'bg' ? post.titleBg : post.titleEn;
   const description = params.locale === 'bg' ? post.excerptBg : post.excerptEn;
 
-  return {
-    title: `${title} | BioLabData`,
+  return pageMetadata({
+    locale: params.locale,
+    path: `/blog/${post.slug}`,
+    title,
     description: description || undefined,
-  };
+    type: 'article',
+    image: post.image,
+  });
 }
 
 export default async function BlogPostPage({ params }: Props) {
+  unstable_setRequestLocale(params.locale);
+
   const post = await prisma.post.findUnique({
     where: { slug: params.slug },
     include: { author: true },

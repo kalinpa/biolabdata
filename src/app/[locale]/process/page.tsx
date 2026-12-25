@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
+import { pageMetadata } from '@/lib/seo';
 import ProcessSection from '@/components/sections/ProcessSection';
 import CTASection from '@/components/sections/CTASection';
 
@@ -10,10 +11,12 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: 'process' });
 
-  return {
-    title: `${t('title')} | BioLabData`,
+  return pageMetadata({
+    locale,
+    path: '/process',
+    title: t('title'),
     description: t('subtitle'),
-  };
+  });
 }
 
 export default async function ProcessPage({
@@ -21,6 +24,7 @@ export default async function ProcessPage({
 }: {
   params: { locale: string };
 }) {
+  unstable_setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'process' });
 
   return (
