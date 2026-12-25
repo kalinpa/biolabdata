@@ -33,8 +33,8 @@ export default async function ContactPage({
     {
       icon: Phone,
       label: t('info.phone'),
-      value: '+359 888 888 888',
-      href: 'tel:+359888888888',
+      value: '+359 878 786 635',
+      href: 'tel:+359878786635',
     },
     {
       icon: Clock,

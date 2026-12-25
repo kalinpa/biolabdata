@@ -125,10 +125,10 @@ export default function Footer() {
               <li className="flex items-start gap-3">
                 <Phone className="w-5 h-5 text-primary-400 flex-shrink-0 mt-0.5" />
                 <a
-                  href="tel:+359888888888"
+                  href="tel:+359878786635"
                   className="text-sm text-neutral-400 hover:text-primary-400 transition-colors duration-200"
                 >
-                  +359 888 888 888
+                  +359 878 786 635
                 </a>
               </li>
               <li className="flex items-start gap-3">
