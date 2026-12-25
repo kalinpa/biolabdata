@@ -16,6 +16,7 @@ const contactSchema = z.object({
   serviceType: z.string().optional(),
   message: z.string().min(10, 'Message must be at least 10 characters'),
   privacy: z.boolean().refine((val) => val === true, 'You must agree to the privacy policy'),
+  website: z.string().optional(),
 });
 
 type ContactFormData = z.infer<typeof contactSchema>;
@@ -71,6 +72,18 @@ export default function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+      {/* Honeypot — hidden from humans, bots tend to fill it */}
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor="website">Website</label>
+        <input
+          type="text"
+          id="website"
+          tabIndex={-1}
+          autoComplete="off"
+          {...register('website')}
+        />
+      </div>
+
       {/* Name & Email */}
       <div className="grid md:grid-cols-2 gap-6">
         <div>
