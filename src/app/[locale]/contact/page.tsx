@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
-import { getTranslations } from 'next-intl/server';
-import { Mail, Phone, Clock, MapPin } from 'lucide-react';
+import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
+import { pageMetadata } from '@/lib/seo';
+import { Mail, Clock, MapPin } from 'lucide-react';
 import ContactForm from '@/components/forms/ContactForm';
 
 export async function generateMetadata({
@@ -10,10 +11,12 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: 'contact' });
 
-  return {
-    title: `${t('title')} | BioLabData`,
+  return pageMetadata({
+    locale,
+    path: '/contact',
+    title: t('title'),
     description: t('subtitle'),
-  };
+  });
 }
 
 export default async function ContactPage({
@@ -21,6 +24,7 @@ export default async function ContactPage({
 }: {
   params: { locale: string };
 }) {
+  unstable_setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'contact' });
 
   const contactInfo = [
@@ -29,12 +33,6 @@ export default async function ContactPage({
       label: t('info.email'),
       value: 'contact@biolabdata.com',
       href: 'mailto:contact@biolabdata.com',
-    },
-    {
-      icon: Phone,
-      label: t('info.phone'),
-      value: '+359 878 786 635',
-      href: 'tel:+359878786635',
     },
     {
       icon: Clock,

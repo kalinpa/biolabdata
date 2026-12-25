@@ -1,14 +1,16 @@
-
 import { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 
 export async function generateMetadata({
   params: { locale },
 }: {
   params: { locale: string };
 }): Promise<Metadata> {
-  return {
-    title: locale === 'bg' ? 'Условия за ползване | BioLabData' : 'Terms of Service | BioLabData',
-  };
+  return pageMetadata({
+    locale,
+    path: '/terms',
+    title: locale === 'bg' ? 'Условия за ползване' : 'Terms of Service',
+  });
 }
 
 export default function TermsPage({
@@ -95,7 +97,6 @@ export default function TermsPage({
               <p>За въпроси относно тези условия:</p>
               <ul>
                 <li>Email: contact@biolabdata.com</li>
-                <li>Телефон: +359 878 786 635</li>
               </ul>
             </>
           ) : (
@@ -168,7 +169,6 @@ export default function TermsPage({
               <p>For questions about these terms:</p>
               <ul>
                 <li>Email: contact@biolabdata.com</li>
-                <li>Phone: +359 878 786 635</li>
               </ul>
             </>
           )}

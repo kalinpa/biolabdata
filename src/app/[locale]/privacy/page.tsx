@@ -1,14 +1,16 @@
-
 import { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 
 export async function generateMetadata({
   params: { locale },
 }: {
   params: { locale: string };
 }): Promise<Metadata> {
-  return {
-    title: locale === 'bg' ? 'Политика за поверителност | BioLabData' : 'Privacy Policy | BioLabData',
-  };
+  return pageMetadata({
+    locale,
+    path: '/privacy',
+    title: locale === 'bg' ? 'Политика за поверителност' : 'Privacy Policy',
+  });
 }
 
 export default function PrivacyPage({
@@ -80,7 +82,6 @@ export default function PrivacyPage({
               <p>За въпроси относно вашите лични данни, свържете се с нас:</p>
               <ul>
                 <li>Email: contact@biolabdata.com</li>
-                <li>Телефон: +359 878 786 635</li>
               </ul>
 
               <h2>10. Промени в политиката</h2>
@@ -141,7 +142,6 @@ export default function PrivacyPage({
               <p>For questions about your personal data, contact us:</p>
               <ul>
                 <li>Email: contact@biolabdata.com</li>
-                <li>Phone: +359 878 786 635</li>
               </ul>
 
               <h2>10. Policy Changes</h2>
