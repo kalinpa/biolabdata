@@ -33,10 +33,27 @@ export async function POST(request: NextRequest) {
 
   const data = await request.json();
 
+  const author = session.user?.email
+    ? await prisma.user.findUnique({ where: { email: session.user.email } })
+    : null;
+  if (!author) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
+  const published = !!data.published;
   const post = await prisma.post.create({
     data: {
-      ...data,
-      authorId: session.user?.email ? (await prisma.user.findUnique({ where: { email: session.user.email } }))?.id : undefined,
+      titleBg: data.titleBg,
+      titleEn: data.titleEn,
+      slug: data.slug,
+      excerptBg: data.excerptBg || null,
+      excerptEn: data.excerptEn || null,
+      contentBg: data.contentBg,
+      contentEn: data.contentEn,
+      image: data.image || null,
+      published,
+      publishedAt: published ? new Date() : null,
+      authorId: author.id,
     },
   });
 
