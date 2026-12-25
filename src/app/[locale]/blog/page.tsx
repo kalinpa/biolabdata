@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
+import { pageMetadata } from '@/lib/seo';
 import { ArrowRight, Calendar } from 'lucide-react';
 import prisma from '@/lib/prisma';
 import { formatDate } from '@/lib/utils';
@@ -12,17 +13,22 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: 'blog' });
 
-  return {
-    title: `${t('title')} | BioLabData`,
+  return pageMetadata({
+    locale,
+    path: '/blog',
+    title: t('title'),
     description: t('subtitle'),
-  };
+  });
 }
+
+// Refresh the post list at most once a minute
+export const revalidate = 60;
 
 async function getPosts() {
   try {
     const posts = await prisma.post.findMany({
       where: { published: true },
-      orderBy: { publishedAt: 'desc' },
+      orderBy: [{ publishedAt: 'desc' }, { createdAt: 'desc' }],
       include: { author: true },
     });
     return posts;
@@ -37,6 +43,7 @@ export default async function BlogPage({
 }: {
   params: { locale: string };
 }) {
+  unstable_setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'blog' });
   const posts = await getPosts();
 
@@ -75,7 +82,7 @@ export default async function BlogPage({
                     <div className="flex items-center gap-2 text-sm text-neutral-500 mb-3">
                       <Calendar className="w-4 h-4" />
                       <time>
-                        {post.publishedAt && formatDate(post.publishedAt, locale)}
+                        {formatDate(post.publishedAt ?? post.createdAt, locale)}
                       </time>
                     </div>
                     <h2 className="text-xl font-bold text-neutral-900 mb-2 group-hover:text-primary-600 transition-colors">

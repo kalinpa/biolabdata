@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useTranslations, useLocale } from 'next-intl';
-import { Mail, Phone, MapPin, Linkedin, Twitter } from 'lucide-react';
+import { Mail, MapPin, Linkedin, Twitter } from 'lucide-react';
 
 export default function Footer() {
   const t = useTranslations('footer');
@@ -120,15 +120,6 @@ export default function Footer() {
                   className="text-sm text-neutral-400 hover:text-primary-400 transition-colors duration-200"
                 >
                   contact@biolabdata.com
-                </a>
-              </li>
-              <li className="flex items-start gap-3">
-                <Phone className="w-5 h-5 text-primary-400 flex-shrink-0 mt-0.5" />
-                <a
-                  href="tel:+359888888888"
-                  className="text-sm text-neutral-400 hover:text-primary-400 transition-colors duration-200"
-                >
-                  +359 888 888 888
                 </a>
               </li>
               <li className="flex items-start gap-3">
