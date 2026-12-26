@@ -1,0 +1,45 @@
+---
+title: "5 Common Statistical Mistakes in Medical Dissertations"
+description: "Learn about the most common statistical mistakes PhD candidates make and how to avoid them in your dissertation."
+date: "2025-12-09"
+author: "Kalin"
+image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200"
+imageAlt: "Charts and tables with statistical data"
+keywords: ["statistical mistakes", "dissertation", "biostatistics", "SPSS", "medical statistics"]
+---
+
+Statistical analysis is a key part of any medical dissertation. Unfortunately, many PhD candidates make mistakes that can compromise the entire study. Here are the five most common problems and how to avoid them.
+
+## 1. Incorrect Choice of Statistical Test
+
+One of the most common mistakes is using parametric tests (like t-test) on data that is not normally distributed. Always check the distribution of your data before choosing a method.
+
+**Solution:** Use normality tests (Shapiro-Wilk, Kolmogorov-Smirnov) and switch to non-parametric alternatives when needed.
+
+## 2. Insufficient Sample Size
+
+A small sample leads to low statistical power and inability to detect real effects. Many studies are "underpowered".
+
+**Solution:** Conduct power analysis before starting your study to determine the required number of participants.
+
+## 3. Multiple Comparisons Without Correction
+
+When performing many statistical tests simultaneously, the probability of false positive results increases dramatically.
+
+**Solution:** Use corrections such as Bonferroni, Holm, or False Discovery Rate (FDR) for multiple comparisons.
+
+## 4. Confusing Correlation with Causation
+
+A statistical relationship between two variables does not mean one causes the other. This is a fundamental interpretation error.
+
+**Solution:** Be careful with wording. Use "association" instead of "causes" in observational studies.
+
+## 5. Ignoring Missing Data
+
+Simply excluding participants with missing data can lead to biased results and loss of statistical power.
+
+**Solution:** Analyze the pattern of missing data and consider methods like multiple imputation.
+
+## Conclusion
+
+Avoiding these mistakes will improve the quality of your dissertation and increase chances of successful defense and publication. If you have doubts about statistical analysis, seek professional consultation.

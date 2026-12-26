@@ -3,8 +3,7 @@ import Link from 'next/link';
 import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
 import { pageMetadata } from '@/lib/seo';
 import PageHeader from '@/components/layout/PageHeader';
-import { Calendar } from 'lucide-react';
-import prisma from '@/lib/prisma';
+import { getPosts } from '@/lib/blog';
 import { formatDate } from '@/lib/utils';
 
 export async function generateMetadata({
@@ -22,23 +21,6 @@ export async function generateMetadata({
   });
 }
 
-// Refresh the post list at most once a minute
-export const revalidate = 60;
-
-async function getPosts() {
-  try {
-    const posts = await prisma.post.findMany({
-      where: { published: true },
-      orderBy: [{ publishedAt: 'desc' }, { createdAt: 'desc' }],
-      include: { author: true },
-    });
-    return posts;
-  } catch (error) {
-    console.error('Error fetching posts:', error);
-    return [];
-  }
-}
-
 export default async function BlogPage({
   params: { locale },
 }: {
@@ -46,55 +28,50 @@ export default async function BlogPage({
 }) {
   unstable_setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'blog' });
-  const posts = await getPosts();
+  const posts = getPosts(locale);
 
   return (
     <>
       <PageHeader title={t('title')} subtitle={t('subtitle')} />
 
-      {/* Posts Grid */}
       <section className="py-16 lg:py-20">
         <div className="container-custom">
           {posts.length > 0 ? (
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {posts.map((post) => (
-                <article key={post.id} className="card-hover group">
+                <Link
+                  key={post.slug}
+                  href={`/${locale}/blog/${post.slug}`}
+                  className="group card-hover overflow-hidden flex flex-col"
+                >
                   {post.image && (
-                    <div className="aspect-video bg-neutral-100 overflow-hidden">
+                    <div className="aspect-[1200/630] bg-neutral-100 overflow-hidden">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={post.image}
-                        alt={locale === 'bg' ? post.titleBg : post.titleEn}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        alt={post.imageAlt ?? post.title}
+                        loading="lazy"
+                        className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
                       />
                     </div>
                   )}
-                  <div className="p-6">
-                    <div className="flex items-center gap-2 text-sm text-neutral-500 mb-3">
-                      <Calendar className="w-4 h-4" />
-                      <time>
-                        {formatDate(post.publishedAt ?? post.createdAt, locale)}
-                      </time>
-                    </div>
-                    <h2 className="text-xl font-semibold text-neutral-900 mb-2 group-hover:text-primary-600 transition-colors">
-                      {locale === 'bg' ? post.titleBg : post.titleEn}
-                    </h2>
-                    <p className="text-neutral-600 mb-4 line-clamp-3">
-                      {locale === 'bg' ? post.excerptBg : post.excerptEn}
+                  <div className="p-6 flex flex-col flex-1">
+                    <p className="text-sm text-neutral-500">
+                      <time dateTime={post.date}>{formatDate(post.date, locale)}</time>
+                      {' · '}
+                      {post.readingMinutes} {locale === 'bg' ? 'мин.' : 'min'}
                     </p>
-                    <Link
-                      href={`/${locale}/blog/${post.slug}`}
-                      className="inline-flex items-center text-primary-600 font-medium hover:text-primary-700 transition-colors"
-                    >
-                      {t('readMore')}
-                    </Link>
+                    <h2 className="mt-3 text-xl font-semibold text-neutral-900 group-hover:text-primary-700 transition-colors">
+                      {post.title}
+                    </h2>
+                    <p className="mt-2 text-neutral-600 line-clamp-3">{post.description}</p>
+                    <span className="mt-auto pt-5 text-primary-600 font-medium">{t('readMore')}</span>
                   </div>
-                </article>
+                </Link>
               ))}
             </div>
           ) : (
-            <div className="text-center py-20">
-              <p className="text-lg text-neutral-600">{t('empty')}</p>
-            </div>
+            <p className="text-lg text-neutral-600">{t('empty')}</p>
           )}
         </div>
       </section>

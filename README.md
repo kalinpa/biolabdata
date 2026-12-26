@@ -30,25 +30,20 @@ nano .env
 # Database - PostgreSQL
 DATABASE_URL="postgresql://user:password@localhost:5432/biolabdata"
 
-# NextAuth
-NEXTAUTH_URL="https://biolabdata.com"
-NEXTAUTH_SECRET="генерирай-случаен-низ-тук"
-
 # Email (опционално, за notifications) — Resend (https://resend.com)
 RESEND_API_KEY="re_..."
 EMAIL_FROM="BioLabData <noreply@biolabdata.com>"  # адрес от верифициран домейн в Resend
 CONTACT_EMAIL="contact@biolabdata.com"            # къде пристигат запитванията
+
+# Telegram известие за всяко ново запитване (опционално)
+TELEGRAM_BOT_TOKEN="..."   # от @BotFather
+TELEGRAM_CHAT_ID="..."     # вашият chat id
 
 # Публичен URL на сайта (за sitemap, canonical, OpenGraph)
 NEXT_PUBLIC_SITE_URL="https://biolabdata.com"
 ```
 
 > ⚠️ Никога не комитвай `.env` в git — файлът е в `.gitignore`.
-
-**Генериране на NEXTAUTH_SECRET:**
-```bash
-openssl rand -base64 32
-```
 
 ### 4. Създаване на база данни
 
@@ -64,16 +59,9 @@ npx prisma db push
 npx prisma generate
 ```
 
-### 5. Създаване на admin потребител
+### 5. Блог
 
-```bash
-# Задай парола в environment
-export ADMIN_EMAIL="admin@biolabdata.com"
-export ADMIN_PASSWORD="твоята-сигурна-парола"
-
-# Изпълни setup script
-npx ts-node scripts/setup-admin.ts
-```
+Статиите са файлове в `content/blog/<slug>/bg.md` и `en.md`. Как се добавя нова: `content/blog/README.md`.
 
 ### 6. Build и стартиране
 
@@ -140,22 +128,15 @@ biolabdata/
 ├── src/
 │   ├── app/
 │   │   ├── [locale]/     # Публични страници (bg/en)
-│   │   ├── admin/        # Админ панел
-│   │   └── api/          # API endpoints
+│   │   └── api/          # API (контактна форма)
 │   ├── components/       # React компоненти
 │   ├── lib/              # Utilities и конфигурация
 │   └── messages/         # Преводи (bg.json, en.json)
+├── content/blog/         # Статии в Markdown (bg.md, en.md)
 ├── prisma/
-│   └── schema.prisma     # Database schema
-├── public/               # Статични файлове
-└── scripts/              # Setup scripts
+│   └── schema.prisma     # Database schema (запитвания)
+└── public/               # Статични файлове
 ```
-
----
-
-## 🔐 Достъп до админ панела
-
-URL: `https://biolabdata.com/admin`
 
 ---
 
