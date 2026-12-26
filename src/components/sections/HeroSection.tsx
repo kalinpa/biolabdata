@@ -2,22 +2,20 @@
 
 import Link from 'next/link';
 import { useTranslations, useLocale } from 'next-intl';
-import { ArrowRight, Check } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 function ResultCard({ isBg }: { isBg: boolean }) {
   return (
     <div className="relative">
-      <div className="absolute -inset-6 bg-gradient-to-tr from-primary-200/40 via-accent-200/30 to-transparent rounded-[2rem] blur-2xl" />
       <div className="relative bg-white rounded-2xl border border-neutral-200/80 shadow-xl shadow-primary-900/5 overflow-hidden">
         <div className="flex items-center justify-between px-5 py-3.5 border-b border-neutral-100">
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-accent-500" />
             <span className="text-sm font-medium text-neutral-800">
-              {isBg ? 'Анализ на преживяемост' : 'Survival analysis'}
+              {isBg ? 'Kaplan–Meier анализ' : 'Kaplan–Meier analysis'}
             </span>
           </div>
-          <span className="font-mono text-xs text-neutral-400">Kaplan–Meier</span>
+          <span className="text-xs text-neutral-400">{isBg ? 'Примерен резултат' : 'Sample output'}</span>
         </div>
 
         <div className="px-5 pt-5">
@@ -70,19 +68,6 @@ function ResultCard({ isBg }: { isBg: boolean }) {
         </div>
       </div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.7 }}
-        className="absolute -left-5 -top-5 hidden sm:flex items-center gap-2.5 bg-white rounded-xl border border-neutral-200/80 shadow-lg shadow-neutral-900/5 px-4 py-3"
-      >
-        <span className="w-7 h-7 rounded-lg bg-accent-50 text-accent-600 flex items-center justify-center">
-          <Check className="w-4 h-4" />
-        </span>
-        <span className="text-sm font-medium text-neutral-800">
-          {isBg ? 'Готово за дисертация и статия' : 'Ready for thesis & journal'}
-        </span>
-      </motion.div>
     </div>
   );
 }
@@ -106,22 +91,11 @@ export default function HeroSection() {
       <div className="container-custom relative z-10 pt-16 pb-20 lg:pt-24 lg:pb-28">
         <div className="grid lg:grid-cols-[1.15fr_1fr] gap-14 lg:gap-14 items-center">
           <div>
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 pl-1.5 pr-4 py-1.5 bg-white/80 backdrop-blur border border-neutral-200 rounded-full mb-7"
-            >
-              <span className="px-2 py-0.5 rounded-full bg-accent-50 text-accent-700 text-xs font-semibold whitespace-nowrap">24 ч</span>
-              <span className="text-sm text-neutral-600">
-                {isBg ? 'Отговаряме на всяко запитване до един работен ден' : 'We reply to every inquiry within one business day'}
-              </span>
-            </motion.div>
 
             <motion.h1
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.08 }}
+              transition={{ duration: 0.5 }}
               className="text-4xl sm:text-5xl lg:text-[3.4rem] xl:text-[3.9rem] font-semibold text-neutral-900 leading-[1.05] tracking-[-0.03em] mb-6"
             >
               {isBg ? (
@@ -156,7 +130,6 @@ export default function HeroSection() {
             >
               <Link href={`/${locale}/contact`} className="btn-primary text-base px-7 py-3.5">
                 {t('cta')}
-                <ArrowRight className="w-5 h-5" />
               </Link>
               <Link href={`/${locale}/services`} className="btn-secondary text-base px-7 py-3.5">
                 {t('secondary')}
@@ -164,7 +137,7 @@ export default function HeroSection() {
             </motion.div>
 
             <p className="mt-5 text-sm text-neutral-500">
-              {isBg ? 'Безплатна консултация · SPSS, R, Stata, Excel · BG и EN' : 'Free consultation · SPSS, R, Stata, Excel · BG & EN'}
+              {isBg ? 'Безплатна консултация · отговор до 24 часа · SPSS, R, Stata, Excel' : 'Free consultation · reply within 24 hours · SPSS, R, Stata, Excel'}
             </p>
           </div>
 

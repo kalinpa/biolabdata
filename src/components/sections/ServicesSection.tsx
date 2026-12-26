@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useTranslations, useLocale } from 'next-intl';
-import { GraduationCap, FileText, Activity, MessageCircle, Building2, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { GraduationCap, FileText, Activity, MessageCircle, Building2 } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export default function ServicesSection() {
@@ -46,7 +46,6 @@ export default function ServicesSection() {
           </div>
           <Link href={`/${locale}/services`} className="btn-secondary self-start md:self-auto">
             {locale === 'bg' ? 'Всички услуги' : 'All services'}
-            <ArrowRight className="w-4 h-4" />
           </Link>
         </motion.div>
 
@@ -59,7 +58,6 @@ export default function ServicesSection() {
             className="relative lg:row-span-2 rounded-2xl bg-primary-950 text-white p-8 lg:p-10 flex flex-col overflow-hidden"
           >
             <div className="absolute inset-0 grid-pattern opacity-[0.07]" />
-            <div className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-primary-500/30 blur-3xl" />
             <div className="relative flex-1">
               <div className="w-12 h-12 rounded-xl bg-white/10 text-white flex items-center justify-center mb-8">
                 <featured.icon className="w-6 h-6" />
@@ -77,7 +75,6 @@ export default function ServicesSection() {
               className="relative mt-10 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white text-primary-950 font-medium hover:bg-primary-50 transition-colors self-start"
             >
               {t('cta')}
-              <ArrowRight className="w-4 h-4" />
             </Link>
           </motion.div>
 
@@ -93,13 +90,10 @@ export default function ServicesSection() {
                 href={`/${locale}/contact`}
                 className="group card-hover h-full p-7 flex flex-col"
               >
-                <div className="flex items-start justify-between mb-6">
-                  <div className="w-11 h-11 rounded-xl bg-primary-50 text-primary-600 flex items-center justify-center">
-                    <service.icon className="w-5 h-5" />
-                  </div>
-                  <ArrowUpRight className="w-5 h-5 text-neutral-300 group-hover:text-primary-600 transition-colors" />
+                <div className="w-11 h-11 rounded-xl bg-primary-50 text-primary-600 flex items-center justify-center mb-6">
+                  <service.icon className="w-5 h-5" />
                 </div>
-                <h3 className="text-lg font-semibold text-neutral-900 mb-2">{service.title}</h3>
+                <h3 className="text-lg font-semibold text-neutral-900 mb-2 group-hover:text-primary-700 transition-colors">{service.title}</h3>
                 <p className="text-neutral-600 mb-5 leading-relaxed">{service.desc}</p>
                 <p className="mt-auto text-sm text-neutral-500">
                   {service.features.slice(0, 3).join(' · ')}

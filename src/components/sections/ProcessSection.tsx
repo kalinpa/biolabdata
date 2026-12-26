@@ -38,17 +38,13 @@ export default function ProcessSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="relative rounded-2xl border border-neutral-200 p-7"
+              className="rounded-2xl border border-neutral-200 p-7"
             >
-              <div className="flex items-center justify-between mb-8">
-                <span className="font-mono text-sm text-primary-600">0{index + 1}</span>
-                <step.icon className="w-5 h-5 text-neutral-400" />
+              <div className="w-11 h-11 rounded-xl bg-primary-50 text-primary-600 flex items-center justify-center mb-8">
+                <step.icon className="w-5 h-5" />
               </div>
               <h3 className="text-lg font-semibold text-neutral-900 mb-2">{step.title}</h3>
               <p className="text-neutral-600 leading-relaxed">{step.desc}</p>
-              {index < steps.length - 1 && (
-                <span className="hidden lg:block absolute top-1/2 -right-[13px] w-[21px] h-px bg-neutral-300" />
-              )}
             </motion.li>
           ))}
         </ol>
