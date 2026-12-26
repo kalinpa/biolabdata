@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
 import { pageMetadata } from '@/lib/seo';
+import PageHeader from '@/components/layout/PageHeader';
 import ServicesSection from '@/components/sections/ServicesSection';
 import CTASection from '@/components/sections/CTASection';
 
@@ -29,20 +30,9 @@ export default async function ServicesPage({
 
   return (
     <>
-      {/* Hero */}
-      <section className="pt-12 pb-12 bg-gradient-to-b from-primary-50 to-white relative overflow-hidden">
-        <div className="absolute inset-0 grid-pattern opacity-30" />
-        <div className="container-custom relative z-10">
-          <div className="max-w-3xl">
-            <h1 className="text-4xl md:text-5xl font-bold text-neutral-900 mb-4">
-              {t('title')}
-            </h1>
-            <p className="text-lg text-neutral-600">{t('subtitle')}</p>
-          </div>
-        </div>
-      </section>
+      <PageHeader title={t('title')} subtitle={t('subtitle')} />
 
-      <ServicesSection />
+      <ServicesSection showHeader={false} />
       <CTASection />
     </>
   );

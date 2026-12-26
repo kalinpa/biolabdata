@@ -2,7 +2,8 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
 import { pageMetadata } from '@/lib/seo';
-import { ArrowRight, Calendar } from 'lucide-react';
+import PageHeader from '@/components/layout/PageHeader';
+import { Calendar } from 'lucide-react';
 import prisma from '@/lib/prisma';
 import { formatDate } from '@/lib/utils';
 
@@ -49,21 +50,10 @@ export default async function BlogPage({
 
   return (
     <>
-      {/* Hero */}
-      <section className="pt-12 pb-20 bg-gradient-to-b from-primary-50 to-white relative overflow-hidden">
-        <div className="absolute inset-0 grid-pattern opacity-30" />
-        <div className="container-custom relative z-10">
-          <div className="max-w-3xl">
-            <h1 className="text-4xl md:text-5xl font-bold text-neutral-900 mb-4">
-              {t('title')}
-            </h1>
-            <p className="text-lg text-neutral-600">{t('subtitle')}</p>
-          </div>
-        </div>
-      </section>
+      <PageHeader title={t('title')} subtitle={t('subtitle')} />
 
       {/* Posts Grid */}
-      <section className="py-16">
+      <section className="py-16 lg:py-20">
         <div className="container-custom">
           {posts.length > 0 ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -85,7 +75,7 @@ export default async function BlogPage({
                         {formatDate(post.publishedAt ?? post.createdAt, locale)}
                       </time>
                     </div>
-                    <h2 className="text-xl font-bold text-neutral-900 mb-2 group-hover:text-primary-600 transition-colors">
+                    <h2 className="text-xl font-semibold text-neutral-900 mb-2 group-hover:text-primary-600 transition-colors">
                       {locale === 'bg' ? post.titleBg : post.titleEn}
                     </h2>
                     <p className="text-neutral-600 mb-4 line-clamp-3">
@@ -93,10 +83,9 @@ export default async function BlogPage({
                     </p>
                     <Link
                       href={`/${locale}/blog/${post.slug}`}
-                      className="inline-flex items-center gap-2 text-primary-600 font-medium hover:gap-3 transition-all"
+                      className="inline-flex items-center text-primary-600 font-medium hover:text-primary-700 transition-colors"
                     >
                       {t('readMore')}
-                      <ArrowRight className="w-4 h-4" />
                     </Link>
                   </div>
                 </article>

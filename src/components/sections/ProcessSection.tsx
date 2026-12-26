@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl';
 import { Upload, MessageSquare, BarChart2, CheckCircle } from 'lucide-react';
 import { motion } from 'framer-motion';
 
-export default function ProcessSection() {
+export default function ProcessSection({ showHeader = true }: { showHeader?: boolean }) {
   const t = useTranslations('process');
 
   const steps = [
@@ -17,6 +17,7 @@ export default function ProcessSection() {
   return (
     <section className="section-padding bg-white">
       <div className="container-custom">
+        {showHeader && (
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -29,6 +30,7 @@ export default function ProcessSection() {
           </h2>
           <p className="mt-4 text-lg text-neutral-600">{t('subtitle')}</p>
         </motion.div>
+        )}
 
         <ol className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
           {steps.map((step, index) => (

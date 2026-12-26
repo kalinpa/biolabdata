@@ -5,7 +5,7 @@ import { useTranslations, useLocale } from 'next-intl';
 import { GraduationCap, FileText, Activity, MessageCircle, Building2 } from 'lucide-react';
 import { motion } from 'framer-motion';
 
-export default function ServicesSection() {
+export default function ServicesSection({ showHeader = true }: { showHeader?: boolean }) {
   const t = useTranslations('services');
   const locale = useLocale();
 
@@ -31,6 +31,7 @@ export default function ServicesSection() {
   return (
     <section className="section-padding bg-neutral-50">
       <div className="container-custom">
+        {showHeader && (
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -48,6 +49,7 @@ export default function ServicesSection() {
             {locale === 'bg' ? 'Всички услуги' : 'All services'}
           </Link>
         </motion.div>
+        )}
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
           <motion.div

@@ -74,7 +74,7 @@ export default async function BlogPostPage({ params }: Props) {
             )}
 
             <header className="mb-8">
-              <h1 className="text-3xl md:text-4xl font-bold text-neutral-900 mb-4">
+              <h1 className="text-3xl md:text-4xl font-semibold text-neutral-900 mb-4">
                 {title}
               </h1>
               <div className="flex items-center gap-4 text-sm text-neutral-500">
@@ -107,7 +107,7 @@ export default async function BlogPostPage({ params }: Props) {
 
           <div className="mt-12 pt-8 border-t">
             <div className="bg-primary-50 rounded-2xl p-8 text-center">
-              <h3 className="text-xl font-bold text-neutral-900 mb-2">
+              <h3 className="text-xl font-semibold text-neutral-900 mb-2">
                 {isBg ? 'Нуждаете се от помощ?' : 'Need help?'}
               </h3>
               <p className="text-neutral-600 mb-4">

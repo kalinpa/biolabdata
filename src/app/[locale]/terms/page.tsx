@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
+import PageHeader from '@/components/layout/PageHeader';
 
 export async function generateMetadata({
   params: { locale },
@@ -21,10 +22,11 @@ export default function TermsPage({
   const isBg = locale === 'bg';
 
   return (
+    <>
+    <PageHeader title={isBg ? 'Условия за ползване' : 'Terms of Service'} />
     <section className="py-16">
       <div className="container-custom">
-        <div className="max-w-4xl mx-auto prose prose-neutral">
-          <h1>{isBg ? 'Условия за ползване' : 'Terms of Service'}</h1>
+        <div className="max-w-3xl prose prose-neutral prose-headings:font-semibold prose-headings:tracking-tight prose-a:text-primary-600">
           <p className="text-sm text-neutral-500">{isBg ? 'Последна актуализация: Декември 2024' : 'Last updated: December 2024'}</p>
 
           {isBg ? (
@@ -175,5 +177,6 @@ export default function TermsPage({
         </div>
       </div>
     </section>
+    </>
   );
 }
