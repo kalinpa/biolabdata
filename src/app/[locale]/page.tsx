@@ -5,6 +5,7 @@ import HeroSection from '@/components/sections/HeroSection';
 import FeaturesSection from '@/components/sections/FeaturesSection';
 import ServicesSection from '@/components/sections/ServicesSection';
 import ProcessSection from '@/components/sections/ProcessSection';
+import FAQSection from '@/components/sections/FAQSection';
 import CTASection from '@/components/sections/CTASection';
 
 export async function generateMetadata({
@@ -40,6 +41,7 @@ export default function HomePage({
       <FeaturesSection />
       <ServicesSection />
       <ProcessSection />
+      <FAQSection locale={locale} />
       <CTASection />
     </>
   );

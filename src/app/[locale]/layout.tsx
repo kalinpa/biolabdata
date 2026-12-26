@@ -7,6 +7,8 @@ import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import GoogleAnalytics from '@/components/GoogleAnalytics';
 import { Metadata } from 'next';
+import '@fontsource-variable/onest';
+import '@fontsource-variable/jetbrains-mono';
 
 export function generateMetadata({ params }: { params: { locale: string } }): Metadata {
   const isBg = params.locale === 'bg';

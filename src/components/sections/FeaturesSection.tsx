@@ -8,71 +8,43 @@ export default function FeaturesSection() {
   const t = useTranslations('features');
 
   const features = [
-    {
-      icon: Zap,
-      title: t('speed.title'),
-      desc: t('speed.desc'),
-      color: 'bg-amber-50 text-amber-600',
-    },
-    {
-      icon: Award,
-      title: t('quality.title'),
-      desc: t('quality.desc'),
-      color: 'bg-primary-50 text-primary-600',
-    },
-    {
-      icon: HeadphonesIcon,
-      title: t('support.title'),
-      desc: t('support.desc'),
-      color: 'bg-accent-50 text-accent-600',
-    },
-    {
-      icon: GraduationCap,
-      title: t('expertise.title'),
-      desc: t('expertise.desc'),
-      color: 'bg-purple-50 text-purple-600',
-    },
+    { icon: Zap, title: t('speed.title'), desc: t('speed.desc') },
+    { icon: Award, title: t('quality.title'), desc: t('quality.desc') },
+    { icon: HeadphonesIcon, title: t('support.title'), desc: t('support.desc') },
+    { icon: GraduationCap, title: t('expertise.title'), desc: t('expertise.desc') },
   ];
 
   return (
-    <section className="section-padding bg-white relative overflow-hidden">
-      <div className="absolute inset-0 grid-pattern opacity-30" />
-      
-      <div className="container-custom relative z-10">
+    <section className="section-padding bg-white">
+      <div className="container-custom">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          transition={{ duration: 0.5 }}
+          className="grid lg:grid-cols-[1fr_1.4fr] gap-6 lg:gap-16 items-end mb-12"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-neutral-900 mb-4">
+          <h2 className="text-3xl md:text-[2.75rem] font-semibold text-neutral-900 leading-[1.1] tracking-[-0.02em]">
             {t('title')}
           </h2>
-          <p className="text-lg text-neutral-600 max-w-2xl mx-auto">
-            {t('subtitle')}
-          </p>
+          <p className="text-lg text-neutral-600 lg:pb-1.5">{t('subtitle')}</p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 rounded-2xl border border-neutral-200 overflow-hidden bg-neutral-200 gap-px">
           {features.map((feature, index) => (
             <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              key={feature.title}
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="card-hover p-8 text-center"
+              transition={{ duration: 0.5, delay: index * 0.08 }}
+              className="bg-white p-7 lg:p-8 group"
             >
-              <div
-                className={`w-14 h-14 rounded-2xl ${feature.color} flex items-center justify-center mx-auto mb-6`}
-              >
-                <feature.icon className="w-7 h-7" />
+              <div className="w-11 h-11 rounded-xl bg-primary-50 text-primary-600 flex items-center justify-center mb-10 group-hover:bg-primary-600 group-hover:text-white transition-colors duration-300">
+                <feature.icon className="w-5 h-5" />
               </div>
-              <h3 className="text-xl font-bold text-neutral-900 mb-3">
-                {feature.title}
-              </h3>
-              <p className="text-neutral-600">{feature.desc}</p>
+              <h3 className="text-lg font-semibold text-neutral-900 mb-2">{feature.title}</h3>
+              <p className="text-neutral-600 leading-relaxed">{feature.desc}</p>
             </motion.div>
           ))}
         </div>
