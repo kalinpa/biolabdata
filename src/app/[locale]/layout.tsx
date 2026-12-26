@@ -36,7 +36,7 @@ export function generateMetadata({ params }: { params: { locale: string } }): Me
         : 'Professional biostatistics consulting for medical dissertations and scientific research.',
       images: [
         {
-          url: 'https://biolabdata.com/og-image.png',
+          url: 'https://biolabdata.com/og-image.jpg',
           width: 1200,
           height: 630,
           alt: 'BioLabData',
@@ -49,7 +49,7 @@ export function generateMetadata({ params }: { params: { locale: string } }): Me
       description: isBg 
         ? 'Професионални биостатистически консултации за медицински дисертации.'
         : 'Professional biostatistics consulting for medical dissertations.',
-      images: ['https://biolabdata.com/og-image.png'],
+      images: ['https://biolabdata.com/og-image.jpg'],
     },
     alternates: {
       canonical: `https://biolabdata.com/${params.locale}`,

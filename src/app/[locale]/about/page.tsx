@@ -41,18 +41,32 @@ export default async function AboutPage({
 
       <section className="py-16 lg:py-24">
         <div className="container-custom grid lg:grid-cols-2 gap-6">
-          <div className="rounded-2xl border border-neutral-200 p-8 lg:p-10">
-            <h2 className="text-2xl md:text-3xl font-semibold text-neutral-900 tracking-tight mb-5">
-              {t('story.title')}
-            </h2>
-            <p className="text-lg text-neutral-600 leading-relaxed">{t('story.content')}</p>
-          </div>
-          <div className="relative overflow-hidden rounded-2xl bg-primary-950 text-white p-8 lg:p-10">
-            <div className="absolute inset-0 grid-pattern opacity-[0.07]" />
-            <div className="relative">
-              <Target className="w-7 h-7 text-accent-400 mb-6" />
-              <h2 className="text-2xl md:text-3xl font-semibold tracking-tight mb-5">{t('mission.title')}</h2>
-              <p className="text-lg text-primary-100/80 leading-relaxed">{t('mission.content')}</p>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/about-workspace.webp"
+            alt={
+              locale === 'bg'
+                ? 'Работно място с лаптоп, графики и научни статии'
+                : 'Workspace with a laptop, charts and research papers'
+            }
+            width={1600}
+            height={1200}
+            className="w-full h-full min-h-[280px] object-cover rounded-2xl border border-neutral-200"
+          />
+          <div className="grid gap-6">
+            <div className="rounded-2xl border border-neutral-200 p-8 lg:p-10">
+              <h2 className="text-2xl md:text-3xl font-semibold text-neutral-900 tracking-tight mb-5">
+                {t('story.title')}
+              </h2>
+              <p className="text-lg text-neutral-600 leading-relaxed">{t('story.content')}</p>
+            </div>
+            <div className="relative overflow-hidden rounded-2xl bg-primary-950 text-white p-8 lg:p-10">
+              <div className="absolute inset-0 grid-pattern opacity-[0.07]" />
+              <div className="relative">
+                <Target className="w-7 h-7 text-accent-400 mb-6" />
+                <h2 className="text-2xl md:text-3xl font-semibold tracking-tight mb-5">{t('mission.title')}</h2>
+                <p className="text-lg text-primary-100/80 leading-relaxed">{t('mission.content')}</p>
+              </div>
             </div>
           </div>
         </div>

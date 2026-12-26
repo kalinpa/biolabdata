@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: post.title,
       description: post.description,
       type: 'article',
-      image: post.image,
+      image: post.image?.startsWith('/') ? `${SITE_URL}${post.image}` : post.image,
     }),
     keywords: post.keywords,
   };
@@ -42,6 +42,7 @@ export default function BlogPostPage({ params }: Props) {
 
   const isBg = params.locale === 'bg';
   const url = `${SITE_URL}/${params.locale}/blog/${post.slug}`;
+  const imageUrl = post.image?.startsWith('/') ? `${SITE_URL}${post.image}` : post.image;
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
@@ -52,7 +53,7 @@ export default function BlogPostPage({ params }: Props) {
     inLanguage: params.locale,
     mainEntityOfPage: url,
     url,
-    ...(post.image ? { image: [post.image] } : {}),
+    ...(imageUrl ? { image: [imageUrl] } : {}),
     author: { '@type': 'Person', name: post.author },
     publisher: { '@type': 'Organization', name: 'BioLabData', url: SITE_URL },
     keywords: post.keywords.join(', '),
@@ -95,6 +96,7 @@ export default function BlogPostPage({ params }: Props) {
               alt={post.imageAlt ?? post.title}
               width={1200}
               height={630}
+              fetchPriority="high"
               className="mt-10 w-full aspect-[1200/630] object-cover rounded-2xl border border-neutral-200"
             />
           )}

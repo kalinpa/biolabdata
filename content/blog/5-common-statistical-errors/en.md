@@ -3,8 +3,8 @@ title: "5 Common Statistical Mistakes in Medical Dissertations"
 description: "Learn about the most common statistical mistakes PhD candidates make and how to avoid them in your dissertation."
 date: "2025-12-09"
 author: "Kalin"
-image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200"
-imageAlt: "Charts and tables with statistical data"
+image: "/blog/5-common-statistical-errors.webp"
+imageAlt: "A research paper with a scatter plot and a normal distribution, flagged points and a magnifying glass"
 keywords: ["statistical mistakes", "dissertation", "biostatistics", "SPSS", "medical statistics"]
 ---
 

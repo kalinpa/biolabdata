@@ -4,7 +4,7 @@ export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || 'https://biolabdata.com';
 
 const OG_IMAGE = {
-  url: `${SITE_URL}/og-image.png`,
+  url: `${SITE_URL}/og-image.jpg`,
   width: 1200,
   height: 630,
   alt: 'BioLabData',
