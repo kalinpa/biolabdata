@@ -53,6 +53,55 @@ function escapeHtml(value: string): string {
     .replace(/'/g, '&#39;');
 }
 
+const SERVICE_LABELS: Record<string, string> = {
+  notSure: 'Не е сигурен',
+  academic: 'Академично изследване',
+  publication: 'Научна публикация',
+  clinical: 'Клинични данни',
+  consulting: 'Консултация',
+  other: 'Друго',
+};
+
+type ContactData = z.infer<typeof contactSchema>;
+
+/** Instant notification to the owner's phone via a Telegram bot. */
+async function notifyTelegram(data: ContactData): Promise<boolean> {
+  const token = process.env.TELEGRAM_BOT_TOKEN;
+  const chatId = process.env.TELEGRAM_CHAT_ID;
+  if (!token || !chatId) return false;
+  const e = escapeHtml;
+  const lines = [
+    '<b>Ново запитване от сайта</b>',
+    '',
+    `<b>Име:</b> ${e(data.name)}`,
+    `<b>Email:</b> ${e(data.email)}`,
+    data.phone ? `<b>Телефон:</b> ${e(data.phone)}` : null,
+    data.university ? `<b>Организация:</b> ${e(data.university)}` : null,
+    data.serviceType ? `<b>Услуга:</b> ${e(SERVICE_LABELS[data.serviceType] ?? data.serviceType)}` : null,
+    data.subject ? `<b>Тема:</b> ${e(data.subject)}` : null,
+    '',
+    e(data.message.length > 3000 ? `${data.message.slice(0, 3000)}…` : data.message),
+  ].filter((l) => l !== null);
+  try {
+    const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        chat_id: chatId,
+        text: lines.join('\n'),
+        parse_mode: 'HTML',
+        disable_web_page_preview: true,
+      }),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) console.error('Telegram notify failed:', res.status);
+    return res.ok;
+  } catch (err) {
+    console.error('Telegram notify error:', err);
+    return false;
+  }
+}
+
 export async function POST(request: NextRequest) {
   try {
     const ip =
@@ -71,18 +120,28 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ success: true }, { status: 201 });
     }
 
-    const inquiry = await prisma.inquiry.create({
-      data: {
-        name: data.name,
-        email: data.email,
-        phone: data.phone || null,
-        university: data.university || null,
-        subject: data.subject || null,
-        serviceType: data.serviceType || null,
-        message: data.message,
-        status: 'NEW',
-      },
-    });
+    // Save first, but never lose a lead because the database is down:
+    // the notifications below still go out.
+    let saved = false;
+    try {
+      await prisma.inquiry.create({
+        data: {
+          name: data.name,
+          email: data.email,
+          phone: data.phone || null,
+          university: data.university || null,
+          subject: data.subject || null,
+          serviceType: data.serviceType || null,
+          message: data.message,
+          status: 'NEW',
+        },
+      });
+      saved = true;
+    } catch (dbError) {
+      console.error('Inquiry save error:', dbError);
+    }
+
+    let notified = await notifyTelegram(data);
 
     if (process.env.RESEND_API_KEY && process.env.CONTACT_EMAIL) {
       try {
@@ -107,13 +166,17 @@ export async function POST(request: NextRequest) {
             <p>${e(data.message).replace(/\n/g, '<br />')}</p>
           `,
         });
+        notified = true;
       } catch (emailError) {
-        // The inquiry is already saved, so the visitor still gets a success
         console.error('Email send error:', emailError);
       }
     }
 
-    return NextResponse.json({ success: true, id: inquiry.id }, { status: 201 });
+    if (!saved && !notified) {
+      return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
+    }
+
+    return NextResponse.json({ success: true }, { status: 201 });
   } catch (error) {
     if (error instanceof z.ZodError) {
       return NextResponse.json(

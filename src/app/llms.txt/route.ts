@@ -1,0 +1,33 @@
+import { getPosts } from '@/lib/blog';
+import { SITE_URL } from '@/lib/seo';
+
+// Plain-text site guide for AI assistants (https://llmstxt.org)
+export const dynamic = 'force-static';
+
+export function GET() {
+  const bg = getPosts('bg');
+  const en = getPosts('en');
+  const lines = [
+    '# BioLabData',
+    '',
+    '> Biostatistics consultancy based in Bulgaria. Statistical analysis for PhD dissertations, master theses, ' +
+      'clinical studies and journal publications in medicine and life sciences. Works in Bulgarian and English ' +
+      'with SPSS, R, Stata and Excel data. Free first consultation; reply within 24 hours.',
+    '',
+    '## Services',
+    `- [Services](${SITE_URL}/en/services): academic research, scientific publications, clinical data, consulting, corporate`,
+    `- [Statistical methods](${SITE_URL}/en/methods): descriptive, parametric and non-parametric tests, regression, survival analysis, ROC, meta-analysis`,
+    `- [How we work](${SITE_URL}/en/process): four steps from data to report`,
+    `- [Contact](${SITE_URL}/en/contact): request a quote`,
+    '',
+    '## Articles (English)',
+    ...en.map((p) => `- [${p.title}](${SITE_URL}/en/blog/${p.slug}): ${p.description}`),
+    '',
+    '## Статии (български)',
+    ...bg.map((p) => `- [${p.title}](${SITE_URL}/bg/blog/${p.slug}): ${p.description}`),
+    '',
+  ];
+  return new Response(lines.join('\n'), {
+    headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+  });
+}

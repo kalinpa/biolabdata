@@ -88,7 +88,7 @@ export default function Header() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  'px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200',
+                  'px-3.5 py-2 text-[15px] font-medium rounded-lg transition-all duration-200',
                   isActive(item.href)
                     ? 'text-primary-600 bg-primary-50'
                     : 'text-neutral-600 hover:text-primary-600 hover:bg-neutral-50'
@@ -136,7 +136,7 @@ export default function Header() {
                 href={item.href}
                 onClick={() => setIsOpen(false)}
                 className={cn(
-                  'px-4 py-3 text-sm font-medium rounded-lg transition-all duration-200',
+                  'px-4 py-3 text-base font-medium rounded-lg transition-all duration-200',
                   isActive(item.href)
                     ? 'text-primary-600 bg-primary-50'
                     : 'text-neutral-600 hover:text-primary-600 hover:bg-neutral-50'

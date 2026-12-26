@@ -12,14 +12,16 @@
     "db:studio": "prisma studio"
   },
   "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "^6.0.0",
+    "@fontsource-variable/onest": "^6.0.0",
     "@hookform/resolvers": "^3.9.0",
     "@prisma/client": "^5.22.0",
-    "bcryptjs": "^2.4.3",
     "clsx": "^2.1.1",
     "framer-motion": "^11.3.24",
+    "gray-matter": "^4.0.3",
     "lucide-react": "^0.427.0",
+    "marked": "^15.0.12",
     "next": "14.2.5",
-    "next-auth": "^4.24.7",
     "next-intl": "^3.17.2",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
@@ -29,7 +31,7 @@
     "zod": "^3.23.8"
   },
   "devDependencies": {
-    "@types/bcryptjs": "^2.4.6",
+    "@tailwindcss/typography": "^0.5.20",
     "@types/node": "^22.1.0",
     "@types/react": "^18.3.3",
     "@types/react-dom": "^18.3.0",

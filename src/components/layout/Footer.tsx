@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useTranslations, useLocale } from 'next-intl';
-import { Mail, MapPin, Linkedin, Twitter } from 'lucide-react';
+import { Mail, MapPin } from 'lucide-react';
 
 export default function Footer() {
   const t = useTranslations('footer');
@@ -47,24 +47,9 @@ export default function Footer() {
               </span>
             </Link>
             <p className="text-primary-400 font-medium mb-3">{t('tagline')}</p>
-            <p className="text-sm text-neutral-400 mb-6">
+            <p className="text-sm text-neutral-400">
               {t('description')}
             </p>
-            {/* Social links */}
-            <div className="flex gap-3">
-              <a
-                href="#"
-                className="w-10 h-10 flex items-center justify-center rounded-lg bg-neutral-800 hover:bg-primary-600 text-neutral-400 hover:text-white transition-all duration-200"
-              >
-                <Linkedin className="w-5 h-5" />
-              </a>
-              <a
-                href="#"
-                className="w-10 h-10 flex items-center justify-center rounded-lg bg-neutral-800 hover:bg-primary-600 text-neutral-400 hover:text-white transition-all duration-200"
-              >
-                <Twitter className="w-5 h-5" />
-              </a>
-            </div>
           </div>
 
           {/* Quick Links */}
