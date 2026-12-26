@@ -9,7 +9,7 @@
 | done | 5-common-statistical-errors | 5 често срещани статистически грешки в медицинските дисертации | статистически грешки / statistical mistakes |
 | done | how-to-choose-statistical-test | Как да изберем статистически тест | избор на статистически тест / how to choose a statistical test |
 | done | sample-size-power-analysis | Размер на извадката и power анализ | размер на извадката / sample size calculation |
-| todo | p-value-interpretation | Какво означава p-стойността и какво не | p-стойност / p-value interpretation |
+| pr | p-value-interpretation | Какво означава p-стойността и какво не | p-стойност / p-value interpretation |
 | todo | effect-size-confidence-intervals | Размер на ефекта и доверителни интервали | размер на ефекта / effect size |
 | todo | descriptive-statistics-table-1 | Как да направим таблица 1 с описателна статистика | описателна статистика / descriptive statistics table |
 | todo | normality-testing | Проверка за нормално разпределение: тестове и графики | нормално разпределение / normality test |
