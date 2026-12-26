@@ -6,6 +6,9 @@ author: "Kalin"
 image: "/blog/5-common-statistical-errors.webp"
 imageAlt: "A research paper with a scatter plot and a normal distribution, flagged points and a magnifying glass"
 keywords: ["statistical mistakes", "dissertation", "biostatistics", "SPSS", "medical statistics"]
+updated: "2026-12-26"
+category: "Statistical methods"
+related: ["how-to-choose-statistical-test", "sample-size-power-analysis"]
 ---
 
 Statistical analysis is a key part of any medical dissertation. Unfortunately, many PhD candidates make mistakes that can compromise the entire study. Here are the five most common problems and how to avoid them.
@@ -14,13 +17,13 @@ Statistical analysis is a key part of any medical dissertation. Unfortunately, m
 
 One of the most common mistakes is using parametric tests (like t-test) on data that is not normally distributed. Always check the distribution of your data before choosing a method.
 
-**Solution:** Use normality tests (Shapiro-Wilk, Kolmogorov-Smirnov) and switch to non-parametric alternatives when needed.
+**Solution:** Check the distribution in each group with a histogram and a Q-Q plot (the Shapiro-Wilk test helps in small samples) and switch to non-parametric alternatives when needed. Our guide on [how to choose a statistical test](/en/blog/how-to-choose-statistical-test) has a full decision table.
 
 ## 2. Insufficient Sample Size
 
 A small sample leads to low statistical power and inability to detect real effects. Many studies are "underpowered".
 
-**Solution:** Conduct power analysis before starting your study to determine the required number of participants.
+**Solution:** Conduct a power analysis before starting your study to determine the required number of participants. We explain it step by step in our article on [sample size and power analysis](/en/blog/sample-size-power-analysis).
 
 ## 3. Multiple Comparisons Without Correction
 

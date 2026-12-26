@@ -215,3 +215,22 @@
 .spinner {
   @apply inline-block w-5 h-5 border-2 border-current border-r-transparent rounded-full animate-spin;
 }
+
+/* Blog tables scroll horizontally on small screens */
+.post-body .table-wrap {
+  overflow-x: auto;
+  margin: 1.75em 0;
+  border: 1px solid theme('colors.neutral.200');
+  border-radius: 1rem;
+}
+.post-body .table-wrap table {
+  margin: 0;
+  min-width: 32rem;
+}
+.post-body .table-wrap th,
+.post-body .table-wrap td {
+  padding: 0.65rem 1rem;
+}
+.post-body .table-wrap thead {
+  background: theme('colors.neutral.50');
+}
