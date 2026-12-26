@@ -8,7 +8,7 @@ imageAlt: "A research paper with a scatter plot and a normal distribution, flagg
 keywords: ["statistical mistakes", "dissertation", "biostatistics", "SPSS", "medical statistics"]
 updated: "2026-12-26"
 category: "Statistical methods"
-related: ["how-to-choose-statistical-test", "sample-size-power-analysis"]
+related: ["how-to-choose-statistical-test", "sample-size-power-analysis", "p-value-interpretation"]
 ---
 
 Statistical analysis is a key part of any medical dissertation. Unfortunately, many PhD candidates make mistakes that can compromise the entire study. Here are the five most common problems and how to avoid them.
@@ -29,7 +29,7 @@ A small sample leads to low statistical power and inability to detect real effec
 
 When performing many statistical tests simultaneously, the probability of false positive results increases dramatically.
 
-**Solution:** Use corrections such as Bonferroni, Holm, or False Discovery Rate (FDR) for multiple comparisons.
+**Solution:** Use corrections such as Bonferroni, Holm, or False Discovery Rate (FDR) for multiple comparisons. Our guide to [p-value interpretation](/en/blog/p-value-interpretation) explains why running more tests produces misleading results.
 
 ## 4. Confusing Correlation with Causation
 

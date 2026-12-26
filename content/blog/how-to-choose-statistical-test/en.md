@@ -7,7 +7,7 @@ category: "Statistical methods"
 image: "/blog/how-to-choose-statistical-test.webp"
 imageAlt: "Decision diagram for choosing a statistical test, branching to t-test, ANOVA, chi-square and correlation"
 keywords: ["how to choose a statistical test", "statistical test selection", "t-test", "ANOVA", "Mann-Whitney U", "chi-square test", "non-parametric tests", "dissertation statistics", "SPSS"]
-related: ["sample-size-power-analysis", "5-common-statistical-errors"]
+related: ["sample-size-power-analysis", "p-value-interpretation", "5-common-statistical-errors"]
 takeaways:
   - "The right test depends on four things: the aim of the analysis, the type of outcome variable, the number of groups, and whether measurements are independent or paired."
   - "For two independent groups with a continuous outcome, Welch's t-test is the sensible default. Mann-Whitney U is the alternative for strongly skewed data or ordinal scales."
@@ -163,7 +163,7 @@ Regression needs enough observations for the number of factors included. How man
 3. **Ignoring paired data**, for example analysing before and after as two independent groups.
 4. **Choosing the test after seeing the result.** If you try several tests and report the one with a "significant" p-value, the results lose their meaning. Plan the analysis in advance.
 5. **Chi-square with small counts** instead of Fisher's exact test.
-6. **Reporting only the p-value.** Without an effect size and confidence interval, the reader cannot tell whether the difference matters clinically.
+6. **Reporting only the p-value.** Without an effect size and confidence interval, the reader cannot tell whether the difference matters clinically. See [what a p-value means and what it does not](/en/blog/p-value-interpretation).
 7. **Switching to non-parametric tests automatically** at the slightest deviation from normality. This costs power and makes interpretation harder, with no real benefit.
 
 ## What to report
