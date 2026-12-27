@@ -82,7 +82,12 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} suppressHydrationWarning>
       <head>
+        {/* Google needs a square favicon of at least 48x48 on the homepage; /favicon.ico is the fallback it also checks */}
+        <link rel="icon" href="/favicon.ico" sizes="48x48" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="icon" href="/icon-96.png" type="image/png" sizes="96x96" />
+        <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
         <meta name="google-site-verification" content="7NWWDPUceWJ0tPfV5LGzyfiE06SKcONC-2GftM3jLio" />
         <GoogleAnalytics />
       </head>
