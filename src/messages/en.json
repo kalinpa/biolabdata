@@ -48,27 +48,53 @@
     "academic": {
       "title": "Academic Research",
       "desc": "PhD dissertations, master's theses, scientific projects",
-      "features": ["Descriptive statistics", "Hypothesis testing", "Correlation analysis", "Regression models", "Charts and visualizations"]
+      "features": [
+        "Descriptive statistics",
+        "Hypothesis testing",
+        "Correlation analysis",
+        "Regression models",
+        "Charts and visualizations"
+      ]
     },
     "publications": {
       "title": "Scientific Publications",
       "desc": "Preparation for international scientific journals",
-      "features": ["Journal-ready statistics", "Effect sizes and CI", "Response to reviewers", "Statistical revision"]
+      "features": [
+        "Journal-ready statistics",
+        "Effect sizes and CI",
+        "Response to reviewers",
+        "Statistical revision"
+      ]
     },
     "clinical": {
       "title": "Clinical Data",
       "desc": "Analysis of hospital and clinical trial data",
-      "features": ["Survival analysis", "ROC curves", "Logistic regression", "Mixed models", "Meta-analysis"]
+      "features": [
+        "Survival analysis",
+        "ROC curves",
+        "Logistic regression",
+        "Mixed models",
+        "Meta-analysis"
+      ]
     },
     "consulting": {
       "title": "Consulting",
       "desc": "Expert help at every stage of your research",
-      "features": ["Study design", "Power analysis", "Sample size", "Method selection"]
+      "features": [
+        "Study design",
+        "Power analysis",
+        "Sample size",
+        "Method selection"
+      ]
     },
     "corporate": {
       "title": "Corporate Solutions",
       "desc": "For pharmaceutical companies and research organizations",
-      "features": ["Long-term partnerships", "Dedicated support", "Personalized solutions"]
+      "features": [
+        "Long-term partnerships",
+        "Dedicated support",
+        "Personalized solutions"
+      ]
     },
     "cta": "Get a Quote"
   },
@@ -226,5 +252,25 @@
     "title": "Page Not Found",
     "description": "Sorry, the page you are looking for does not exist.",
     "back": "Go to Home"
+  },
+  "home": {
+    "servicesTitle": "What we do",
+    "servicesSubtitle": "Statistical analysis for every stage of your research, from planning to the reply to reviewers.",
+    "more": "Learn more",
+    "deliverTitle": "What you get",
+    "deliverSubtitle": "Results you can put straight into your dissertation or paper.",
+    "deliver": [
+      "A complete report with tables and charts",
+      "Statistical results with a written interpretation",
+      "Formatting ready for a dissertation or publication",
+      "Free revisions after comments from your supervisor or reviewers",
+      "A free first consultation before we start"
+    ],
+    "formats": "We work with Excel, CSV, SPSS and Stata",
+    "processTitle": "How we work",
+    "processSubtitle": "Four steps from your data to a finished report.",
+    "blogTitle": "From the blog",
+    "blogSubtitle": "Practical statistics guides for PhD students and researchers.",
+    "blogAll": "All articles"
   }
 }
