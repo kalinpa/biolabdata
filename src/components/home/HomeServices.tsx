@@ -34,9 +34,9 @@ export default async function HomeServices({ locale }: { locale: string }) {
         {/* Featured: the most requested service, full width */}
         <Link
           href={href}
-          className="group mt-12 lg:mt-16 grid overflow-hidden rounded-3xl bg-[#0b1a3a] text-white md:grid-cols-[1.1fr_1fr]"
+          className="group mt-12 lg:mt-16 grid overflow-hidden rounded-3xl bg-[#0b1a3a] text-white md:grid-cols-2"
         >
-          <div className="p-8 sm:p-10 lg:p-12">
+          <div className="flex flex-col justify-center p-8 sm:p-10 lg:p-12">
             <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight">{s.academic.title}</h3>
             <p className="mt-3 text-lg text-white/70 leading-relaxed">{s.academic.desc}</p>
             <ul className="mt-8 grid gap-x-8 gap-y-3.5 sm:grid-cols-2">
@@ -50,7 +50,7 @@ export default async function HomeServices({ locale }: { locale: string }) {
               ))}
             </ul>
           </div>
-          <div className="relative min-h-[240px] bg-[#f3f6fc]">
+          <div className="relative min-h-[240px] md:min-h-[400px] bg-[#f3f6fc]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/home/academic.webp"
