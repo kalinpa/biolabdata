@@ -14,6 +14,9 @@ export default function ProcessSection({ showHeader = true }: { showHeader?: boo
     { icon: CheckCircle, key: 'step4' },
   ].map((s) => ({ icon: s.icon, title: t(`steps.${s.key}.title`), desc: t(`steps.${s.key}.desc`) }));
 
+  // Step titles sit under the section h2 on the homepage, directly under the page h1 on /process
+  const StepHeading = showHeader ? 'h3' : 'h2';
+
   return (
     <section className="section-padding bg-white">
       <div className="container-custom">
@@ -45,7 +48,7 @@ export default function ProcessSection({ showHeader = true }: { showHeader?: boo
               <div className="w-11 h-11 rounded-xl bg-primary-50 text-primary-600 flex items-center justify-center mb-8">
                 <step.icon className="w-5 h-5" />
               </div>
-              <h3 className="text-lg font-semibold text-neutral-900 mb-2">{step.title}</h3>
+              <StepHeading className="text-lg font-semibold text-neutral-900 mb-2">{step.title}</StepHeading>
               <p className="text-neutral-600 leading-relaxed">{step.desc}</p>
             </motion.li>
           ))}
