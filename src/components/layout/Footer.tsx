@@ -54,7 +54,7 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h4 className="text-white font-semibold mb-4">{t('links')}</h4>
+            <h2 className="text-base text-white font-semibold mb-4">{t('links')}</h2>
             <ul className="space-y-3">
               {navLinks.map((link) => (
                 <li key={link.href}>
@@ -71,7 +71,7 @@ export default function Footer() {
 
           {/* Legal */}
           <div>
-            <h4 className="text-white font-semibold mb-4">{t('legal')}</h4>
+            <h2 className="text-base text-white font-semibold mb-4">{t('legal')}</h2>
             <ul className="space-y-3">
               <li>
                 <Link
@@ -94,9 +94,9 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 className="text-white font-semibold mb-4">
+            <h2 className="text-base text-white font-semibold mb-4">
               {locale === 'bg' ? 'Контакти' : 'Contact'}
-            </h4>
+            </h2>
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
                 <Mail className="w-5 h-5 text-primary-400 flex-shrink-0 mt-0.5" />
@@ -121,7 +121,7 @@ export default function Footer() {
       {/* Copyright */}
       <div className="border-t border-neutral-800">
         <div className="container-custom py-6">
-          <p className="text-sm text-neutral-500 text-center">
+          <p className="text-sm text-neutral-400 text-center">
             {t('copyright', { year: currentYear })}
           </p>
         </div>

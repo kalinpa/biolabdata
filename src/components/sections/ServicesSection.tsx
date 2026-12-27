@@ -28,6 +28,9 @@ export default function ServicesSection({ showHeader = true }: { showHeader?: bo
     features: t.raw(`${s.key}.features`) as string[],
   }));
 
+  // Card titles sit under the section h2 on the homepage, directly under the page h1 on /services
+  const CardHeading = showHeader ? 'h3' : 'h2';
+
   return (
     <section className="section-padding bg-neutral-50">
       <div className="container-custom">
@@ -64,7 +67,7 @@ export default function ServicesSection({ showHeader = true }: { showHeader?: bo
               <div className="w-12 h-12 rounded-xl bg-white/10 text-white flex items-center justify-center mb-8">
                 <featured.icon className="w-6 h-6" />
               </div>
-              <h3 className="text-2xl font-semibold mb-3">{featured.title}</h3>
+              <CardHeading className="text-2xl font-semibold mb-3">{featured.title}</CardHeading>
               <p className="text-primary-100/80 mb-8 leading-relaxed">{featured.desc}</p>
               <ul className="flex flex-wrap gap-2">
                 {featured.features.map((f) => (
@@ -95,7 +98,7 @@ export default function ServicesSection({ showHeader = true }: { showHeader?: bo
                 <div className="w-11 h-11 rounded-xl bg-primary-50 text-primary-600 flex items-center justify-center mb-6">
                   <service.icon className="w-5 h-5" />
                 </div>
-                <h3 className="text-lg font-semibold text-neutral-900 mb-2 group-hover:text-primary-700 transition-colors">{service.title}</h3>
+                <CardHeading className="text-lg font-semibold text-neutral-900 mb-2 group-hover:text-primary-700 transition-colors">{service.title}</CardHeading>
                 <p className="text-neutral-600 mb-5 leading-relaxed">{service.desc}</p>
                 <p className="mt-auto text-sm text-neutral-500">
                   {service.features.slice(0, 3).join(' · ')}
