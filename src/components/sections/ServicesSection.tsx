@@ -17,11 +17,12 @@ export default function ServicesSection({ showHeader = true }: { showHeader?: bo
   };
 
   const services = [
-    { icon: FileText, key: 'publications' },
-    { icon: Activity, key: 'clinical' },
-    { icon: MessageCircle, key: 'consulting' },
-    { icon: Building2, key: 'corporate' },
+    { icon: FileText, key: 'publications', page: 'publication-statistics' },
+    { icon: Activity, key: 'clinical', page: 'clinical-statistics' },
+    { icon: MessageCircle, key: 'consulting', page: 'spss-analysis' },
+    { icon: Building2, key: 'corporate', page: '' },
   ].map((s) => ({
+    href: s.page ? `/${locale}/services/${s.page}` : `/${locale}/contact`,
     icon: s.icon,
     title: t(`${s.key}.title`),
     desc: t(`${s.key}.desc`),
@@ -92,7 +93,7 @@ export default function ServicesSection({ showHeader = true }: { showHeader?: bo
               transition={{ duration: 0.5, delay: (index + 1) * 0.07 }}
             >
               <Link
-                href={`/${locale}/contact`}
+                href={service.href}
                 className="group card-hover h-full p-7 flex flex-col"
               >
                 <div className="w-11 h-11 rounded-xl bg-primary-50 text-primary-600 flex items-center justify-center mb-6">

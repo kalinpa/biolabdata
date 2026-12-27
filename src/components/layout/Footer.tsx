@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useTranslations, useLocale } from 'next-intl';
 import { Mail, MapPin } from 'lucide-react';
+import { SERVICE_LINKS } from '@/lib/service-links';
 
 export default function Footer() {
   const t = useTranslations('footer');
@@ -69,26 +70,20 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Legal */}
+          {/* Service landing pages */}
           <div>
-            <h2 className="text-base text-white font-semibold mb-4">{t('legal')}</h2>
+            <h2 className="text-base text-white font-semibold mb-4">{nav('services')}</h2>
             <ul className="space-y-3">
-              <li>
-                <Link
-                  href={`/${locale}/privacy`}
-                  className="text-sm text-neutral-400 hover:text-primary-400 transition-colors duration-200"
-                >
-                  {t('privacy')}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href={`/${locale}/terms`}
-                  className="text-sm text-neutral-400 hover:text-primary-400 transition-colors duration-200"
-                >
-                  {t('terms')}
-                </Link>
-              </li>
+              {SERVICE_LINKS.map((s) => (
+                <li key={s.slug}>
+                  <Link
+                    href={`/${locale}/services/${s.slug}`}
+                    className="text-sm text-neutral-400 hover:text-primary-400 transition-colors duration-200"
+                  >
+                    {locale === 'bg' ? s.bg : s.en}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -121,9 +116,17 @@ export default function Footer() {
       {/* Copyright */}
       <div className="border-t border-neutral-800">
         <div className="container-custom py-6">
-          <p className="text-sm text-neutral-400 text-center">
-            {t('copyright', { year: currentYear })}
-          </p>
+          <div className="flex flex-col items-center justify-between gap-3 text-sm text-neutral-400 sm:flex-row">
+            <p>{t('copyright', { year: currentYear })}</p>
+            <nav aria-label={t('legal')} className="flex gap-6">
+              <Link href={`/${locale}/privacy`} className="hover:text-primary-400 transition-colors duration-200">
+                {t('privacy')}
+              </Link>
+              <Link href={`/${locale}/terms`} className="hover:text-primary-400 transition-colors duration-200">
+                {t('terms')}
+              </Link>
+            </nav>
+          </div>
         </div>
       </div>
     </footer>

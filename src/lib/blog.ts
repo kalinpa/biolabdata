@@ -47,7 +47,7 @@ export function slugifyHeading(text: string): string {
     .replace(/-+/g, '-');
 }
 
-function renderMarkdown(content: string): { html: string; toc: TocItem[] } {
+export function renderMarkdown(content: string): { html: string; toc: TocItem[] } {
   const toc: TocItem[] = [];
   const used = new Map<string, number>();
   const md = new Marked({ gfm: true });

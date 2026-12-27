@@ -191,4 +191,4 @@ Instead:
 
 A power analysis is not a bureaucratic requirement. It answers whether the study can give an answer at all. The four quantities are the significance level, power, effect size and sample size. The hardest of them is the effect size, and its justification is what separates a good protocol from a weak one.
 
-If you are planning a study or need to justify your sample size to a scientific or ethics committee, see [our study design consulting](/en/services) or [contact us](/en/contact). We will calculate the sample size with you and prepare the text for your protocol.
+If you are planning a study or need to justify your sample size to a scientific or ethics committee, see [biostatistics for clinical research](/en/services/clinical-statistics) or [contact us](/en/contact). We will calculate the sample size with you and prepare the text for your protocol.

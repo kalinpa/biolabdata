@@ -210,4 +210,4 @@ If you can answer all seven, the p-value will take its proper place: a useful pa
 
 A p-value measures how incompatible the data are with the null hypothesis. It does not tell you whether the hypothesis is true, how large the effect is or whether it matters. That is the job of effect sizes, confidence intervals, good design and replication.
 
-If you are not sure how to interpret your results, or a reviewer has questioned your p-values, see [how we can help](/en/services) or [contact us](/en/contact). We will review the analysis and help you word your conclusions accurately.
+If you are not sure how to interpret your results, or a reviewer has questioned your p-values, see [statistics for publication and replies to reviewers](/en/services/publication-statistics) or [contact us](/en/contact). We will review the analysis and help you word your conclusions accurately.

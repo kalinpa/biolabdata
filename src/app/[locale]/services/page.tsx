@@ -4,6 +4,7 @@ import { pageMetadata } from '@/lib/seo';
 import PageHeader from '@/components/layout/PageHeader';
 import ServicesSection from '@/components/sections/ServicesSection';
 import CTASection from '@/components/sections/CTASection';
+import ServicePagesGrid from '@/components/sections/ServicePagesGrid';
 
 export async function generateMetadata({
   params: { locale },
@@ -32,6 +33,7 @@ export default async function ServicesPage({
     <>
       <PageHeader title={t('title')} subtitle={t('subtitle')} />
 
+      <ServicePagesGrid locale={locale} />
       <ServicesSection showHeader={false} />
       <CTASection />
     </>

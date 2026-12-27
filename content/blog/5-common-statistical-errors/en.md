@@ -45,4 +45,4 @@ Simply excluding participants with missing data can lead to biased results and l
 
 ## Conclusion
 
-Avoiding these mistakes will improve the quality of your dissertation and increase chances of successful defense and publication. If you have doubts about statistical analysis, seek professional consultation.
+Avoiding these mistakes will improve the quality of your dissertation and increase chances of successful defense and publication. If you have doubts about your analysis, see our [dissertation statistics service](/en/services/dissertation-statistics) or [send us your data](/en/contact) for a free assessment.
