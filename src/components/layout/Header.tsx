@@ -39,6 +39,10 @@ export default function Header() {
     window.location.href = newPath;
   };
 
+  // On the homepage the header sits over the dark hero until the user scrolls
+  const isHome = pathname === `/${locale}` || pathname === `/${locale}/`;
+  const onDark = isHome && !isScrolled && !isOpen;
+
   const isActive = (href: string) => {
     if (href === `/${locale}`) {
       return pathname === `/${locale}` || pathname === `/${locale}/`;
@@ -76,8 +80,8 @@ export default function Header() {
                 </svg>
               </div>
             </div>
-            <span className="text-xl font-bold text-neutral-900">
-              Bio<span className="text-primary-600">Lab</span>Data
+            <span className={cn('text-xl font-bold transition-colors', onDark ? 'text-white' : 'text-neutral-900')}>
+              Bio<span className={onDark ? 'text-[#7fb0ff]' : 'text-primary-600'}>Lab</span>Data
             </span>
           </Link>
 
@@ -89,9 +93,13 @@ export default function Header() {
                 href={item.href}
                 className={cn(
                   'px-3.5 py-2 text-[15px] font-medium rounded-lg transition-all duration-200',
-                  isActive(item.href)
-                    ? 'text-primary-600 bg-primary-50'
-                    : 'text-neutral-600 hover:text-primary-600 hover:bg-neutral-50'
+                  onDark
+                    ? isActive(item.href)
+                      ? 'text-white bg-white/10'
+                      : 'text-white/75 hover:text-white hover:bg-white/10'
+                    : isActive(item.href)
+                      ? 'text-primary-600 bg-primary-50'
+                      : 'text-neutral-600 hover:text-primary-600 hover:bg-neutral-50'
                 )}
               >
                 {item.label}
@@ -103,12 +111,18 @@ export default function Header() {
           <div className="hidden lg:flex items-center gap-4">
             <button
               onClick={switchLocale}
-              className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-neutral-600 hover:text-primary-600 hover:bg-neutral-50 rounded-lg transition-all duration-200"
+              className={cn(
+                'flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-lg transition-all duration-200',
+                onDark ? 'text-white/75 hover:text-white hover:bg-white/10' : 'text-neutral-600 hover:text-primary-600 hover:bg-neutral-50'
+              )}
             >
               <Globe className="w-4 h-4" />
               <span>{locale === 'bg' ? 'EN' : 'БГ'}</span>
             </button>
-            <Link href={`/${locale}/contact`} className="btn-primary">
+            <Link
+              href={`/${locale}/contact`}
+              className={onDark ? 'btn bg-white text-[#08132d] hover:bg-[#e8f0ff] focus:ring-white' : 'btn-primary'}
+            >
               {t('getQuote')}
             </Link>
           </div>
@@ -116,7 +130,11 @@ export default function Header() {
           {/* Mobile menu button */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="lg:hidden p-2 text-neutral-600 hover:text-primary-600 hover:bg-neutral-50 rounded-lg transition-colors"
+            className={cn(
+              'lg:hidden p-2 rounded-lg transition-colors',
+              onDark ? 'text-white hover:bg-white/10' : 'text-neutral-600 hover:text-primary-600 hover:bg-neutral-50'
+            )}
+            aria-label="Menu"
           >
             {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>

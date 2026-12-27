@@ -1,12 +1,13 @@
 import { Metadata } from 'next';
 import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
 import { pageMetadata } from '@/lib/seo';
-import HeroSection from '@/components/sections/HeroSection';
-import FeaturesSection from '@/components/sections/FeaturesSection';
-import ServicesSection from '@/components/sections/ServicesSection';
-import ProcessSection from '@/components/sections/ProcessSection';
+import HomeHero from '@/components/home/HomeHero';
+import HomeServices from '@/components/home/HomeServices';
+import HomeDeliverables from '@/components/home/HomeDeliverables';
+import HomeProcess from '@/components/home/HomeProcess';
+import HomeBlog from '@/components/home/HomeBlog';
+import HomeCTA from '@/components/home/HomeCTA';
 import FAQSection from '@/components/sections/FAQSection';
-import CTASection from '@/components/sections/CTASection';
 
 export async function generateMetadata({
   params: { locale },
@@ -37,12 +38,13 @@ export default function HomePage({
 
   return (
     <>
-      <HeroSection />
-      <FeaturesSection />
-      <ServicesSection />
-      <ProcessSection />
-      <FAQSection locale={locale} />
-      <CTASection />
+      <HomeHero locale={locale} />
+      <HomeServices locale={locale} />
+      <HomeDeliverables locale={locale} />
+      <HomeProcess locale={locale} />
+      <HomeBlog locale={locale} />
+      <FAQSection locale={locale} padTop />
+      <HomeCTA locale={locale} />
     </>
   );
 }

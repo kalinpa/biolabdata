@@ -3,7 +3,7 @@ import { Plus } from 'lucide-react';
 
 type QA = { question: string; answer: string };
 
-export default async function FAQSection({ locale }: { locale: string }) {
+export default async function FAQSection({ locale, padTop = false }: { locale: string; padTop?: boolean }) {
   const t = await getTranslations({ locale, namespace: 'faq' });
   const items = Object.values(t.raw('questions') as Record<string, QA>);
 
@@ -19,7 +19,7 @@ export default async function FAQSection({ locale }: { locale: string }) {
   };
 
   return (
-    <section className="pb-16 md:pb-24 lg:pb-32 bg-white">
+    <section className={`${padTop ? 'pt-20 md:pt-28 lg:pt-32 ' : ''}pb-16 md:pb-24 lg:pb-32 bg-white`}>
       <div className="container-custom grid lg:grid-cols-[1fr_1.6fr] gap-10 lg:gap-16">
         <div>
           <h2 className="text-3xl md:text-[2.75rem] font-semibold text-neutral-900 leading-[1.1] tracking-[-0.02em]">
