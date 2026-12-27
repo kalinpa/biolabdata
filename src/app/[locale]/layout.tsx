@@ -61,6 +61,11 @@ export function generateMetadata({ params }: { params: { locale: string } }): Me
   };
 }
 
+// Only /bg and /en exist. Any other first segment (e.g. /.well-known/ard.json)
+// gets an instant static 404 instead of a server render, which crawlers and
+// Lighthouse time out on.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
