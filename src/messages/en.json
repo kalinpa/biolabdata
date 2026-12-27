@@ -206,7 +206,9 @@
       "submit": "Send inquiry",
       "sending": "Sending...",
       "success": "Thank you for your inquiry! We will contact you within 24 hours.",
-      "error": "An error occurred. Please try again or contact us directly by email."
+      "error": "An error occurred. Please try again or contact us directly by email.",
+      "viberHint": "For the fastest reply, continue the conversation in Viber. The message is already written, you only need to send it.",
+      "viberButton": "Continue in Viber"
     }
   },
   "cta": {
