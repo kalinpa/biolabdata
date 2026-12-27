@@ -102,6 +102,31 @@ async function notifyTelegram(data: ContactData): Promise<boolean> {
   }
 }
 
+const SERVICE_NAMES: Record<string, string> = {
+  academic: 'академично изследване',
+  publication: 'научна публикация',
+  clinical: 'клинични данни',
+  consulting: 'консултация',
+  other: 'друго',
+};
+
+/**
+ * Viber chat link with a prefilled message, so the client can continue the
+ * conversation in Viber right after sending the form. The number lives only in
+ * the VIBER_NUMBER env var and is returned only after a real submission, so it
+ * never appears in the page source or to bots.
+ */
+function viberLink(data: z.infer<typeof contactSchema>): string | undefined {
+  const number = process.env.VIBER_NUMBER?.replace(/[^\d]/g, '');
+  if (!number) return undefined;
+  const service = data.serviceType ? SERVICE_NAMES[data.serviceType] : undefined;
+  const draft =
+    `Здравейте! Аз съм ${data.name} и току-що изпратих запитване от biolabdata.com` +
+    (service ? ` за ${service}` : '') +
+    '.';
+  return `viber://chat?number=%2B${number}&draft=${encodeURIComponent(draft)}`;
+}
+
 export async function POST(request: NextRequest) {
   try {
     const ip =
@@ -176,7 +201,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
     }
 
-    return NextResponse.json({ success: true }, { status: 201 });
+    return NextResponse.json({ success: true, viber: viberLink(data) }, { status: 201 });
   } catch (error) {
     if (error instanceof z.ZodError) {
       return NextResponse.json(

@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { Send, CheckCircle, AlertCircle } from 'lucide-react';
+import { Send, CheckCircle, AlertCircle, MessageCircle } from 'lucide-react';
 
 const contactSchema = z.object({
   name: z.string().min(2, 'Name is required'),
@@ -25,6 +25,7 @@ export default function ContactForm() {
   const t = useTranslations('contact.form');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'success' | 'error' | null>(null);
+  const [viberUrl, setViberUrl] = useState<string | null>(null);
 
   const {
     register,
@@ -49,8 +50,14 @@ export default function ContactForm() {
       });
 
       if (response.ok) {
+        const result = await response.json().catch(() => ({}));
         setSubmitStatus('success');
+        setViberUrl(result.viber ?? null);
         reset();
+        // On phones, open the Viber chat straight away; the button below stays as a fallback
+        if (result.viber && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+          window.location.href = result.viber;
+        }
       } else {
         setSubmitStatus('error');
       }
@@ -212,9 +219,23 @@ export default function ContactForm() {
 
       {/* Submit Status */}
       {submitStatus === 'success' && (
-        <div className="flex items-center gap-3 p-4 bg-green-50 border border-green-200 rounded-xl text-green-700">
-          <CheckCircle className="w-5 h-5 flex-shrink-0" />
-          <p>{t('success')}</p>
+        <div className="p-5 bg-green-50 border border-green-200 rounded-xl text-green-800">
+          <div className="flex items-center gap-3">
+            <CheckCircle className="w-5 h-5 flex-shrink-0" />
+            <p>{t('success')}</p>
+          </div>
+          {viberUrl && (
+            <div className="mt-4 border-t border-green-200 pt-4">
+              <p className="text-sm text-green-900">{t('viberHint')}</p>
+              <a
+                href={viberUrl}
+                className="mt-3 inline-flex items-center justify-center gap-2 rounded-xl bg-[#7360F2] px-6 py-3 text-base font-semibold text-white transition hover:bg-[#5f4de0]"
+              >
+                <MessageCircle className="w-5 h-5" />
+                {t('viberButton')}
+              </a>
+            </div>
+          )}
         </div>
       )}
 

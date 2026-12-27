@@ -38,6 +38,7 @@ CONTACT_EMAIL="contact@biolabdata.com"            # къде пристигат 
 # Telegram известие за всяко ново запитване (опционално)
 TELEGRAM_BOT_TOKEN="..."   # от @BotFather
 TELEGRAM_CHAT_ID="..."     # вашият chat id
+VIBER_NUMBER="359..."      # по избор: бутон/автоматично отваряне на Viber след изпращане на формата
 
 # Публичен URL на сайта (за sitemap, canonical, OpenGraph)
 NEXT_PUBLIC_SITE_URL="https://biolabdata.com"
