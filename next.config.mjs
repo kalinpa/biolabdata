@@ -12,6 +12,12 @@ const nextConfig = {
       },
     ],
   },
+  // The homepage lives at /bg. A permanent redirect tells Google to index
+  // /bg (the declared canonical) instead of keeping the bare domain, which
+  // a temporary language redirect would make it do.
+  async redirects() {
+    return [{ source: '/', destination: '/bg', permanent: true }];
+  },
   async headers() {
     return [
       {
