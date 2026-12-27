@@ -33,7 +33,7 @@ export default async function HomeServices({ locale }: { locale: string }) {
 
         {/* Featured: the most requested service, full width */}
         <Link
-          href={href}
+          href={`${href}/dissertation-statistics`}
           className="group mt-12 lg:mt-16 grid overflow-hidden rounded-3xl bg-[#0b1a3a] text-white md:grid-cols-2"
         >
           <div className="flex flex-col justify-center p-8 sm:p-10 lg:p-12">
@@ -63,9 +63,9 @@ export default async function HomeServices({ locale }: { locale: string }) {
 
         {/* The other four: same shape, short image band on top, services as tags */}
         <div className="mt-5 grid gap-5 md:grid-cols-2">
-          <ServiceCard s={s.publications} img="publications" href={href} />
-          <ServiceCard s={s.clinical} img="clinical" href={href} />
-          <ServiceCard s={s.consulting} img="consulting" href={href} />
+          <ServiceCard s={s.publications} img="publications" href={`${href}/publication-statistics`} />
+          <ServiceCard s={s.clinical} img="clinical" href={`${href}/clinical-statistics`} />
+          <ServiceCard s={s.consulting} img="consulting" href={`${href}/spss-analysis`} />
           <ServiceCard s={s.corporate} img="corporate" href={href} />
         </div>
       </div>

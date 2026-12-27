@@ -194,4 +194,4 @@ Had you analysed each time point separately with t-tests, you would have made th
 
 Choosing a statistical test is not a matter of habit or of what the previous PhD student used. It follows from the hypothesis, the type of data and the structure of the study. The four questions and the table above cover most situations in medical and life-science research. More complex designs, such as repeated measurements, clustered data, many factors and missing values, usually call for regression or mixed models.
 
-If you are not sure which approach suits your data, browse [the statistical methods we work with](/en/methods) or [contact us](/en/contact) for a free consultation. We will tell you which test fits and why, before you start the analysis.
+If you are not sure which approach suits your data, browse [the statistical methods we work with](/en/methods) and [our SPSS and R analysis service](/en/services/spss-analysis), or [contact us](/en/contact) for a free consultation. We will tell you which test fits and why, before you start the analysis.

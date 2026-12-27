@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next';
 import { getPostSlugs, getPost } from '@/lib/blog';
+import { getServiceSlugs, getServicePage } from '@/lib/services';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://biolabdata.com';
@@ -48,5 +49,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })
   );
 
-  return [...staticUrls, ...blogUrls];
+  // Service landing pages from content/services
+  const serviceUrls = getServiceSlugs().flatMap((slug) =>
+    (['bg', 'en'] as const).flatMap((locale) => {
+      const page = getServicePage(slug, locale);
+      if (!page) return [];
+      return [
+        {
+          url: `${baseUrl}/${locale}/services/${slug}`,
+          lastModified: page.updated ? new Date(page.updated) : new Date(),
+          changeFrequency: 'monthly' as const,
+          priority: 0.9,
+        },
+      ];
+    })
+  );
+
+  return [...staticUrls, ...serviceUrls, ...blogUrls];
 }

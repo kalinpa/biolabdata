@@ -1,4 +1,5 @@
 import { getPosts } from '@/lib/blog';
+import { getServicePages } from '@/lib/services';
 import { SITE_URL } from '@/lib/seo';
 
 // Plain-text site guide for AI assistants (https://llmstxt.org)
@@ -16,12 +17,16 @@ export function GET() {
     '',
     '## Services',
     `- [Services](${SITE_URL}/en/services): academic research, scientific publications, clinical data, consulting, corporate`,
+    ...getServicePages('en').map((p) => `- [${p.name}](${SITE_URL}/en/services/${p.slug}): ${p.description}`),
     `- [Statistical methods](${SITE_URL}/en/methods): descriptive, parametric and non-parametric tests, regression, survival analysis, ROC, meta-analysis`,
     `- [How we work](${SITE_URL}/en/process): four steps from data to report`,
     `- [Contact](${SITE_URL}/en/contact): request a quote`,
     '',
     '## Articles (English)',
     ...en.map((p) => `- [${p.title}](${SITE_URL}/en/blog/${p.slug}): ${p.description}`),
+    '',
+    '## Услуги (български)',
+    ...getServicePages('bg').map((p) => `- [${p.name}](${SITE_URL}/bg/services/${p.slug}): ${p.description}`),
     '',
     '## Статии (български)',
     ...bg.map((p) => `- [${p.title}](${SITE_URL}/bg/blog/${p.slug}): ${p.description}`),
