@@ -184,8 +184,8 @@
       "namePlaceholder": "Your name",
       "email": "Email",
       "emailPlaceholder": "your@email.com",
-      "phone": "Phone (optional)",
-      "phonePlaceholder": "+359...",
+      "phone": "Phone (for Viber)",
+      "phonePlaceholder": "+359 88 123 4567",
       "university": "University/Organization (optional)",
       "universityPlaceholder": "Medical University...",
       "subject": "Research topic (optional)",
@@ -208,7 +208,8 @@
       "success": "Thank you for your inquiry! We will contact you within 24 hours.",
       "error": "An error occurred. Please try again or contact us directly by email.",
       "viberHint": "For the fastest reply, continue the conversation in Viber. The message is already written, you only need to send it.",
-      "viberButton": "Continue in Viber"
+      "viberButton": "Continue in Viber",
+      "phoneError": "Please enter a phone number we can message you on."
     }
   },
   "cta": {

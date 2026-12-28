@@ -6,7 +6,7 @@ import prisma from '@/lib/prisma';
 const contactSchema = z.object({
   name: z.string().min(2).max(200),
   email: z.string().email().max(320),
-  phone: z.string().max(50).optional(),
+  phone: z.string().max(50).refine((v) => v.replace(/\D/g, '').length >= 8, 'Invalid phone'),
   university: z.string().max(200).optional(),
   subject: z.string().max(300).optional(),
   serviceType: z.string().max(100).optional(),
@@ -127,6 +127,15 @@ function viberLink(data: z.infer<typeof contactSchema>): string | undefined {
   return `viber://chat?number=%2B${number}&draft=${encodeURIComponent(draft)}`;
 }
 
+/** Client's phone in international digits for a viber:// link (Bulgarian numbers default to +359). */
+function clientViberLink(phone: string): string | undefined {
+  let d = phone.replace(/\D/g, '');
+  if (d.startsWith('00')) d = d.slice(2);
+  else if (d.startsWith('0') && d.length === 10) d = '359' + d.slice(1);
+  if (d.length < 8) return undefined;
+  return `viber://chat?number=%2B${d}`;
+}
+
 export async function POST(request: NextRequest) {
   try {
     const ip =
@@ -182,7 +191,11 @@ export async function POST(request: NextRequest) {
             <h2>Ново запитване от сайта</h2>
             <p><strong>Име:</strong> ${e(data.name)}</p>
             <p><strong>Email:</strong> ${e(data.email)}</p>
-            <p><strong>Телефон:</strong> ${e(data.phone || 'Не е посочен')}</p>
+            <p><strong>Телефон:</strong> ${e(data.phone)}${
+              clientViberLink(data.phone)
+                ? ` &nbsp;<a href="${clientViberLink(data.phone)}">Пиши на клиента във Viber</a>`
+                : ''
+            }</p>
             <p><strong>Университет:</strong> ${e(data.university || 'Не е посочен')}</p>
             <p><strong>Тема:</strong> ${e(data.subject || 'Не е посочена')}</p>
             <p><strong>Тип услуга:</strong> ${e(data.serviceType || 'Не е посочен')}</p>
