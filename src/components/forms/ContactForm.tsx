@@ -10,7 +10,8 @@ import { Send, CheckCircle, AlertCircle, MessageCircle } from 'lucide-react';
 const contactSchema = z.object({
   name: z.string().min(2, 'Name is required'),
   email: z.string().email('Invalid email'),
-  phone: z.string().optional(),
+  // At least 8 digits once spaces, dashes and the + are removed
+  phone: z.string().refine((v) => v.replace(/\D/g, '').length >= 8, 'phone'),
   university: z.string().optional(),
   subject: z.string().optional(),
   serviceType: z.string().optional(),
@@ -130,15 +131,17 @@ export default function ContactForm() {
       <div className="grid md:grid-cols-2 gap-6">
         <div>
           <label htmlFor="phone" className="label">
-            {t('phone')}
+            {t('phone')} *
           </label>
           <input
             type="tel"
             id="phone"
+            autoComplete="tel"
             {...register('phone')}
-            className="input"
+            className={`input ${errors.phone ? 'border-red-500 focus:ring-red-500' : ''}`}
             placeholder={t('phonePlaceholder')}
           />
+          {errors.phone && <p className="mt-1 text-sm text-red-500">{t('phoneError')}</p>}
         </div>
 
         <div>
