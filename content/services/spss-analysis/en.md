@@ -19,7 +19,7 @@ includes:
   - "Correlation and regression analysis"
   - "Tables and figures in APA style"
   - "SPSS data file (.sav) with syntax, or an R script"
-related: ["how-to-choose-statistical-test", "p-value-interpretation", "5-common-statistical-errors"]
+related: ["survey-analysis-spss", "how-to-choose-statistical-test", "p-value-interpretation"]
 faq:
   - q: "Do I get the SPSS file and syntax?"
     a: "Yes. Along with the report you get the processed data file (.sav) and the syntax used for the analysis, or the R script, so the analysis is reproducible and can be checked."

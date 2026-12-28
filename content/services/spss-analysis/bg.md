@@ -19,7 +19,7 @@ includes:
   - "Корелационен и регресионен анализ"
   - "Таблици и графики в APA или академичен стил"
   - "SPSS файл (.sav) и синтаксис или R скрипт"
-related: ["how-to-choose-statistical-test", "p-value-interpretation", "5-common-statistical-errors"]
+related: ["survey-analysis-spss", "how-to-choose-statistical-test", "p-value-interpretation"]
 faq:
   - q: "Мога ли да получа SPSS файла и синтаксиса?"
     a: "Да. Освен доклада получавате обработения файл с данни (.sav) и синтаксиса, с който е направен анализът. При работа в R получавате скрипта. Така анализът е възпроизводим и може да бъде повторен или проверен."

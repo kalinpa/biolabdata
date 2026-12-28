@@ -8,7 +8,7 @@ imageAlt: "A research paper with a scatter plot and a normal distribution, flagg
 keywords: ["statistical mistakes", "dissertation", "biostatistics", "SPSS", "medical statistics"]
 updated: "2026-12-26"
 category: "Statistical methods"
-related: ["how-to-choose-statistical-test", "sample-size-power-analysis", "p-value-interpretation"]
+related: ["how-to-choose-statistical-test", "survey-analysis-spss", "p-value-interpretation"]
 ---
 
 Statistical analysis is a key part of any medical dissertation. Unfortunately, many PhD candidates make mistakes that can compromise the entire study. Here are the five most common problems and how to avoid them.
@@ -41,7 +41,7 @@ A statistical relationship between two variables does not mean one causes the ot
 
 Simply excluding participants with missing data can lead to biased results and loss of statistical power.
 
-**Solution:** Analyze the pattern of missing data and consider methods like multiple imputation.
+**Solution:** Analyze the pattern of missing data and consider methods like multiple imputation. In surveys, first check that codes for missing answers (such as 99) are declared as missing: see [how to analyze survey data in SPSS](/en/blog/survey-analysis-spss).
 
 ## Conclusion
 

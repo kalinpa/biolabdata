@@ -7,7 +7,7 @@ category: "Statistical methods"
 image: "/blog/how-to-choose-statistical-test.webp"
 imageAlt: "Decision diagram for choosing a statistical test, branching to t-test, ANOVA, chi-square and correlation"
 keywords: ["how to choose a statistical test", "statistical test selection", "t-test", "ANOVA", "Mann-Whitney U", "chi-square test", "non-parametric tests", "dissertation statistics", "SPSS"]
-related: ["sample-size-power-analysis", "p-value-interpretation", "5-common-statistical-errors"]
+related: ["survey-analysis-spss", "sample-size-power-analysis", "p-value-interpretation"]
 takeaways:
   - "The right test depends on four things: the aim of the analysis, the type of outcome variable, the number of groups, and whether measurements are independent or paired."
   - "For two independent groups with a continuous outcome, Welch's t-test is the sensible default. Mann-Whitney U is the alternative for strongly skewed data or ordinal scales."
@@ -66,7 +66,7 @@ The type of the outcome (dependent) variable is the most important factor in the
 | Count | number of seizures, number of admissions | mean or median and event rate |
 | Time to event | time to relapse or death | median survival and Kaplan-Meier curves |
 
-Be careful with ordinal scales. A 1-to-5 scale looks numeric, but the distance between "1" and "2" is not necessarily the same as between "4" and "5". Single Likert items are usually analysed with non-parametric tests. A summed score from many items can often be treated as continuous, but you should justify it.
+Be careful with ordinal scales. A 1-to-5 scale looks numeric, but the distance between "1" and "2" is not necessarily the same as between "4" and "5". Single Likert items are usually analysed with non-parametric tests. A summed score from many items can often be treated as continuous, but you should justify it. The whole route from coding to testing is shown in our guide on [how to analyze survey data in SPSS](/en/blog/survey-analysis-spss).
 
 ## Step 3: How many groups, and are they independent or paired?
 
