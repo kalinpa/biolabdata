@@ -121,3 +121,21 @@ model PortfolioItem {
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 }
+
+// Client reviews. A row is created as an invite (token only); the client fills
+// it in through a one-time link, and it appears on the site only after the
+// owner approves it. The full name stays private: the site shows initials.
+model Review {
+  id          String    @id @default(cuid())
+  token       String    @unique
+  name        String?
+  role        String?
+  service     String?
+  rating      Int?
+  text        String?
+  locale      String?
+  submittedAt DateTime?
+  approved    Boolean   @default(false)
+  approvedAt  DateTime?
+  createdAt   DateTime  @default(now())
+}

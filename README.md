@@ -179,3 +179,10 @@ pm2 restart biolabdata  # Рестарт
 ## 📧 Поддръжка
 
 За въпроси: contact@biolabdata.com
+
+## Client reviews
+
+1. Open `https://biolabdata.com/api/reviews/invite?key=<REVIEW_ADMIN_KEY>` (bookmark it). Each visit creates a new one-time link and offers to send it via Viber.
+2. The client fills in `/bg/review?t=...` (rating, text, name, optional role and service, consent).
+3. You get an email (and a Telegram message if configured) with a "Преглед и публикуване" button. Nothing is published until you approve it.
+4. Approved reviews appear on the homepage with initials only. The `Review` table is created automatically on first use.

@@ -277,6 +277,36 @@
     "blogTitle": "From the blog",
     "blogSubtitle": "Practical statistics guides for PhD students and researchers.",
     "blogAll": "All articles",
-    "allServices": "All services"
+    "allServices": "All services",
+    "reviewsTitle": "What clients say",
+    "reviewsSubtitle": "Feedback from PhD candidates, doctors and researchers we have worked with.",
+    "reviewsCount": "{count, plural, one {# review} other {# reviews}}",
+    "reviewsStars": "Rated {n} out of 5"
+  },
+  "review": {
+    "title": "Your feedback",
+    "subtitle": "Thank you for working with BioLabData. It takes about 2 minutes.",
+    "loading": "Loading…",
+    "invalid": "This link is not valid. Check that you copied the whole address, or ask us for a new link.",
+    "used": "A review has already been sent with this link. Thank you!",
+    "error": "Something went wrong. Please try again in a moment.",
+    "rating": "How would you rate our work?",
+    "starsLabel": "{n} out of 5 stars",
+    "text": "Your review",
+    "textPlaceholder": "How did we help? What did you like, or what could we do better?",
+    "name": "Full name",
+    "nameHint": "Only your initials will be shown on the site, e.g. \"J. S.\"",
+    "role": "Who you are (optional)",
+    "rolePlaceholder": "e.g. PhD candidate, doctor, master's student",
+    "service": "Which service did you use (optional)",
+    "consent": "I agree that my review may be published on biolabdata.com with my initials.",
+    "submit": "Send review",
+    "sending": "Sending…",
+    "errRating": "Please choose a rating from 1 to 5 stars.",
+    "errText": "Please write at least a sentence or two (20 characters minimum).",
+    "errName": "Please enter your name.",
+    "errConsent": "Please confirm that we may publish your review.",
+    "thanksTitle": "Thank you!",
+    "thanksText": "Your review has been sent. It will appear on the site after we review it."
   }
 }

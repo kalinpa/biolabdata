@@ -6,6 +6,7 @@ import HomeServices from '@/components/home/HomeServices';
 import HomeDeliverables from '@/components/home/HomeDeliverables';
 import HomeProcess from '@/components/home/HomeProcess';
 import HomeBlog from '@/components/home/HomeBlog';
+import HomeReviews from '@/components/home/HomeReviews';
 import HomeCTA from '@/components/home/HomeCTA';
 import FAQSection from '@/components/sections/FAQSection';
 
@@ -42,6 +43,7 @@ export default function HomePage({
       <HomeServices locale={locale} />
       <HomeDeliverables locale={locale} />
       <HomeProcess locale={locale} />
+      <HomeReviews locale={locale} />
       <HomeBlog locale={locale} />
       <FAQSection locale={locale} padTop />
       <HomeCTA locale={locale} />
