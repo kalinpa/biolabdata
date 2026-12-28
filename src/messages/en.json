@@ -209,7 +209,9 @@
       "error": "An error occurred. Please try again or contact us directly by email.",
       "viberHint": "For the fastest reply, continue the conversation in Viber. The message is already written, you only need to send it.",
       "viberButton": "Continue in Viber",
-      "phoneError": "Please enter a phone number we can message you on."
+      "phoneError": "Please enter a phone number we can message you on.",
+      "abvHint": "Emails to abv.bg addresses are sometimes delayed or end up in spam, so we will also message you on Viber at the phone number below.",
+      "viberHintAbv": "Since your email is on abv.bg, where messages are sometimes delayed or end up in spam, we recommend continuing the conversation on Viber. The message is already written, you only need to send it."
     }
   },
   "cta": {

@@ -22,20 +22,28 @@ const contactSchema = z.object({
 
 type ContactFormData = z.infer<typeof contactSchema>;
 
+// Free mail providers whose messages often go unread or land in spam; for these
+// we steer the client to Viber.
+const UNRELIABLE_MAIL = /@(abv\.bg)\s*$/i;
+
 export default function ContactForm() {
   const t = useTranslations('contact.form');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'success' | 'error' | null>(null);
   const [viberUrl, setViberUrl] = useState<string | null>(null);
+  const [sentFromAbv, setSentFromAbv] = useState(false);
 
   const {
     register,
     handleSubmit,
     reset,
+    watch,
     formState: { errors },
   } = useForm<ContactFormData>({
     resolver: zodResolver(contactSchema),
   });
+
+  const isAbv = UNRELIABLE_MAIL.test(watch('email') ?? '');
 
   const onSubmit = async (data: ContactFormData) => {
     setIsSubmitting(true);
@@ -54,6 +62,7 @@ export default function ContactForm() {
         const result = await response.json().catch(() => ({}));
         setSubmitStatus('success');
         setViberUrl(result.viber ?? null);
+        setSentFromAbv(UNRELIABLE_MAIL.test(data.email));
         reset();
         // On phones, open the Viber chat straight away; the button below stays as a fallback
         if (result.viber && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
@@ -123,6 +132,12 @@ export default function ContactForm() {
           />
           {errors.email && (
             <p className="mt-1 text-sm text-red-500">{errors.email.message}</p>
+          )}
+          {isAbv && !errors.email && (
+            <p role="note" className="mt-2 flex gap-2 rounded-lg bg-[#f3f1fe] px-3 py-2 text-sm text-[#3f2f9e]">
+              <MessageCircle className="mt-0.5 w-4 h-4 flex-shrink-0" />
+              <span>{t('abvHint')}</span>
+            </p>
           )}
         </div>
       </div>
@@ -229,7 +244,7 @@ export default function ContactForm() {
           </div>
           {viberUrl && (
             <div className="mt-4 border-t border-green-200 pt-4">
-              <p className="text-sm text-green-900">{t('viberHint')}</p>
+              <p className="text-sm text-green-900">{sentFromAbv ? t('viberHintAbv') : t('viberHint')}</p>
               <a
                 href={viberUrl}
                 className="mt-3 inline-flex items-center justify-center gap-2 rounded-xl bg-[#7360F2] px-6 py-3 text-base font-semibold text-white transition hover:bg-[#5f4de0]"
