@@ -1,4 +1,6 @@
 import { Metadata } from 'next';
+import JsonLd from '@/components/JsonLd';
+import { orgRef, webPageSchema } from '@/lib/schema';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
@@ -93,6 +95,7 @@ export default async function ServiceLandingPage({ params }: Props) {
     {
       '@context': 'https://schema.org',
       '@type': 'Service',
+      '@id': `${url}#service`,
       name: page.h1,
       serviceType: page.serviceType,
       description: page.description,
@@ -100,12 +103,7 @@ export default async function ServiceLandingPage({ params }: Props) {
       inLanguage: locale,
       areaServed: { '@type': 'Country', name: isBg ? 'България' : 'Bulgaria' },
       availableLanguage: ['bg', 'en'],
-      provider: {
-        '@type': 'ProfessionalService',
-        name: 'BioLabData',
-        url: SITE_URL,
-        logo: `${SITE_URL}/favicon.svg`,
-      },
+      provider: orgRef,
       ...(page.includes.length
         ? {
             hasOfferCatalog: {
@@ -118,6 +116,10 @@ export default async function ServiceLandingPage({ params }: Props) {
             },
           }
         : {}),
+    },
+    {
+      ...webPageSchema({ locale, path: `/services/${page.slug}`, name: page.h1, description: page.description }),
+      mainEntity: { '@id': `${url}#service` },
     },
     {
       '@context': 'https://schema.org',
@@ -143,7 +145,7 @@ export default async function ServiceLandingPage({ params }: Props) {
 
   return (
     <article className="pb-16 lg:pb-24">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={jsonLd} />
 
       <header className="hero-bg border-b border-neutral-200/70">
         <div className="container-custom pt-12 pb-12 lg:pt-16 lg:pb-16">

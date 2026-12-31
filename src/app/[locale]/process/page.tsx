@@ -1,3 +1,4 @@
+import PageSchema from '@/components/PageSchema';
 import { Metadata } from 'next';
 import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
 import { pageMetadata } from '@/lib/seo';
@@ -17,7 +18,7 @@ export async function generateMetadata({
     locale,
     path: '/process',
     title: t('title'),
-    description: t('subtitle'),
+    description: (await getTranslations({ locale, namespace: 'seo' }))('process'),
   });
 }
 
@@ -31,6 +32,7 @@ export default async function ProcessPage({
 
   return (
     <>
+      <PageSchema locale={locale} page="process" />
       <PageHeader title={t('title')} subtitle={t('subtitle')} />
 
       <ProcessSection showHeader={false} />

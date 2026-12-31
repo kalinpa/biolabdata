@@ -1,23 +1,12 @@
-
 'use client';
 
-import Script from 'next/script';
+import { useEffect } from 'react';
+import { initAnalytics } from '@/lib/consent';
 
+// Google Analytics loads on every page; visitors can decline cookies (see lib/consent).
 export default function GoogleAnalytics() {
-  return (
-    <>
-      <Script
-        src="https://www.googletagmanager.com/gtag/js?id=G-CQ58GLBGNV"
-        strategy="afterInteractive"
-      />
-      <Script id="google-analytics" strategy="afterInteractive">
-        {`
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-          gtag('config', 'G-CQ58GLBGNV');
-        `}
-      </Script>
-    </>
-  );
+  useEffect(() => {
+    initAnalytics();
+  }, []);
+  return null;
 }

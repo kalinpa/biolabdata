@@ -226,7 +226,8 @@
     "legal": "Legal",
     "privacy": "Privacy Policy",
     "terms": "Terms of Service",
-    "copyright": "© {year} BioLabData. All rights reserved."
+    "copyright": "© {year} BioLabData. All rights reserved.",
+    "cookies": "Cookie settings"
   },
   "faq": {
     "title": "Frequently Asked Questions",
@@ -308,5 +309,22 @@
     "errConsent": "Please confirm that we may publish your review.",
     "thanksTitle": "Thank you!",
     "thanksText": "Your review has been sent. It will appear on the site after we review it."
+  },
+  "seo": {
+    "services": "Statistical analysis for dissertations, scientific papers, theses and clinical research in SPSS and R. Free initial assessment of your project.",
+    "methods": "The statistical methods we use: descriptive statistics, parametric and non-parametric tests, correlation, regression and survival analysis.",
+    "about": "BioLabData makes quality biostatistics accessible to every researcher: statistical analysis, interpretation and support for PhD students and clinicians.",
+    "blog": "Biostatistics articles: choosing a statistical test, p-values, sample size and power, survey analysis in SPSS and other practical guides for researchers.",
+    "contact": "Send an enquiry about the statistical analysis of your research. We get back to you within 24 hours, and the initial consultation is free.",
+    "process": "How we work in 4 steps: send your data, a free consultation within 24 hours, statistical analysis, and a full report with tables, charts and interpretation.",
+    "privacy": "How BioLabData collects, uses and protects personal data from the contact form and your project data, the legal basis, and your rights under GDPR.",
+    "terms": "Terms of service for BioLabData: ordering and delivery, prices and payment, data confidentiality, revisions and limitation of liability."
+  },
+  "consent": {
+    "label": "Cookies",
+    "text": "We use Google Analytics cookies to understand how the site is used. You can decline them at any time.",
+    "more": "Learn more",
+    "accept": "Accept",
+    "reject": "Decline"
   }
 }

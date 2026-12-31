@@ -20,9 +20,10 @@ export default async function HomeProcess({ locale }: { locale: string }) {
           <p className="mt-4 text-lg text-white/65 leading-relaxed">{h('processSubtitle')}</p>
         </div>
 
-        <ol className="relative mt-14 lg:mt-20 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-          {/* Connecting line on large screens */}
-          <div className="absolute left-7 right-7 top-7 hidden h-px bg-gradient-to-r from-[#4d8dff]/60 via-[#2ee6d0]/60 to-[#4d8dff]/20 lg:block" />
+        <div className="relative mt-14 lg:mt-20">
+          {/* Connecting line on large screens (outside the <ol>: lists may only contain <li>) */}
+          <div aria-hidden="true" className="absolute left-7 right-7 top-7 hidden h-px bg-gradient-to-r from-[#4d8dff]/60 via-[#2ee6d0]/60 to-[#4d8dff]/20 lg:block" />
+          <ol className="relative grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           {steps.map((step, i) => {
             const Icon = ICONS[i] ?? Upload;
             return (
@@ -35,7 +36,8 @@ export default async function HomeProcess({ locale }: { locale: string }) {
               </li>
             );
           })}
-        </ol>
+          </ol>
+        </div>
       </div>
     </section>
   );

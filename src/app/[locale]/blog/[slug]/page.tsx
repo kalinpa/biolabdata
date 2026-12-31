@@ -1,4 +1,6 @@
 import { Metadata } from 'next';
+import JsonLd from '@/components/JsonLd';
+import { orgRef, websiteRef, webPageSchema } from '@/lib/schema';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { unstable_setRequestLocale } from 'next-intl/server';
@@ -93,20 +95,18 @@ export default function BlogPostPage({ params }: Props) {
       datePublished: post.date,
       dateModified: post.updated ?? post.date,
       inLanguage: params.locale,
-      mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+      '@id': `${url}#article`,
+      mainEntityOfPage: { '@id': `${url}#webpage` },
+      isPartOf: websiteRef,
       url,
       wordCount: post.wordCount,
       ...(post.image ? { image: [abs(post.image)] } : {}),
       ...(post.category ? { articleSection: post.category } : {}),
       keywords: post.keywords.join(', '),
-      author: { '@type': 'Person', name: post.author, worksFor: { '@type': 'Organization', name: 'BioLabData' } },
-      publisher: {
-        '@type': 'Organization',
-        name: 'BioLabData',
-        url: SITE_URL,
-        logo: { '@type': 'ImageObject', url: `${SITE_URL}/favicon.svg` },
-      },
+      author: { '@type': 'Person', name: post.author, worksFor: orgRef },
+      publisher: orgRef,
     },
+    webPageSchema({ locale: params.locale, path: `/blog/${post.slug}`, name: post.title, description: post.description }),
     {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
@@ -131,7 +131,7 @@ export default function BlogPostPage({ params }: Props) {
 
   return (
     <article className="pb-16 lg:pb-24">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={jsonLd} />
 
       <header className="hero-bg border-b border-neutral-200/70">
         <div className="container-custom pt-12 pb-12 lg:pt-16 lg:pb-14">

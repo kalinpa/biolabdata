@@ -6,6 +6,9 @@ import { locales, type Locale } from '@/i18n';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import GoogleAnalytics from '@/components/GoogleAnalytics';
+import CookieConsent from '@/components/CookieConsent';
+import JsonLd from '@/components/JsonLd';
+import { siteSchema } from '@/lib/schema';
 import { Metadata } from 'next';
 import '@fontsource-variable/onest';
 import '@fontsource-variable/jetbrains-mono';
@@ -94,14 +97,16 @@ export default async function LocaleLayout({
         <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
         <meta name="google-site-verification" content="7NWWDPUceWJ0tPfV5LGzyfiE06SKcONC-2GftM3jLio" />
-        <GoogleAnalytics />
       </head>
       <body className="min-h-screen flex flex-col">
         <NextIntlClientProvider messages={messages}>
           <Header />
           <main className="flex-grow pt-20">{children}</main>
           <Footer />
+          <CookieConsent />
         </NextIntlClientProvider>
+        <GoogleAnalytics />
+        <JsonLd data={siteSchema(locale)} />
       </body>
     </html>
   );
