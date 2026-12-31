@@ -7,7 +7,7 @@ category: "SPSS"
 image: "/blog/survey-analysis-spss.webp"
 imageAlt: "Survey sheets whose answers flow into a grid of data and then into bars showing the results"
 keywords: ["how to analyze survey data in SPSS", "survey analysis SPSS", "questionnaire data analysis", "coding survey data", "Likert scale SPSS", "Cronbach's alpha", "thesis survey", "dissertation statistics"]
-related: ["how-to-choose-statistical-test", "p-value-interpretation", "sample-size-power-analysis"]
+related: ["thesis-empirical-chapter", "how-to-choose-statistical-test", "p-value-interpretation"]
 takeaways:
   - "Survey data are analyzed in SPSS in six steps: import, coding, data checks, scale reliability, descriptive statistics and tests for each hypothesis."
   - "In SPSS each respondent is one row and each question is one column. A question that allows several answers needs one column per answer option."
@@ -272,7 +272,7 @@ The description should let another person repeat the analysis. Include:
 
 Sample methods text: *"Satisfaction was computed as the mean of six statements (1 to 5) when at least five were answered. One statement was reverse-coded. The scale showed good reliability (Cronbach's alpha = 0.87, n = 116). Groups were compared with Welch's t-test, categorical variables with the chi-square test, and relationships with Spearman correlation. The significance level was 0.05."*
 
-Do not paste SPSS tables straight into the text. Build your own tables with only the numbers you need.
+Do not paste SPSS tables straight into the text. Build your own tables with only the numbers you need. For the structure of the whole chapter, see [how to write a thesis results chapter](/en/blog/thesis-empirical-chapter).
 
 ## When to get help
 

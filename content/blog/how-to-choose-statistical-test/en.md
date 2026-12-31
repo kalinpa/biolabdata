@@ -7,7 +7,7 @@ category: "Statistical methods"
 image: "/blog/how-to-choose-statistical-test.webp"
 imageAlt: "Decision diagram for choosing a statistical test, branching to t-test, ANOVA, chi-square and correlation"
 keywords: ["how to choose a statistical test", "statistical test selection", "t-test", "ANOVA", "Mann-Whitney U", "chi-square test", "non-parametric tests", "dissertation statistics", "SPSS"]
-related: ["survey-analysis-spss", "sample-size-power-analysis", "p-value-interpretation"]
+related: ["survey-analysis-spss", "thesis-empirical-chapter", "p-value-interpretation"]
 takeaways:
   - "The right test depends on four things: the aim of the analysis, the type of outcome variable, the number of groups, and whether measurements are independent or paired."
   - "For two independent groups with a continuous outcome, Welch's t-test is the sensible default. Mann-Whitney U is the alternative for strongly skewed data or ordinal scales."
@@ -168,7 +168,7 @@ Regression needs enough observations for the number of factors included. How man
 
 ## What to report
 
-A good report lets another researcher reproduce the analysis. For each hypothesis, state:
+A good report lets another researcher reproduce the analysis. If you are writing a thesis, see also how to structure the whole [thesis results chapter](/en/blog/thesis-empirical-chapter). For each hypothesis, state:
 
 - the name of the test and why you chose it;
 - the test statistic, degrees of freedom and exact p-value (p = 0.032, not just p < 0.05);

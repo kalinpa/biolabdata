@@ -19,7 +19,7 @@ includes:
   - "Charts ready for the thesis"
   - "Written interpretation of the results"
   - "Free revisions after your supervisor's comments"
-related: ["how-to-choose-statistical-test", "5-common-statistical-errors", "p-value-interpretation"]
+related: ["thesis-empirical-chapter", "how-to-choose-statistical-test", "5-common-statistical-errors"]
 faq:
   - q: "How many respondents do I need for a thesis?"
     a: "There is no single rule and requirements vary by department. If you compare groups, each group should ideally have at least a few dozen people for tests to be meaningful. For a specific hypothesis, the number can be calculated with a power analysis."
