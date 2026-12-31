@@ -16,8 +16,8 @@
 | done | how-to-choose-statistical-test | Как да изберем статистически тест | избор на статистически тест / how to choose a statistical test | spss-analysis |
 | done | sample-size-power-analysis | Размер на извадката и power анализ | размер на извадката / sample size calculation | clinical-statistics |
 | done | p-value-interpretation | Какво означава p-стойността и какво не | p-стойност / p-value interpretation | publication-statistics |
-| pr | survey-analysis-spss | Как да обработим анкета в SPSS: стъпка по стъпка | обработка на анкета в SPSS / how to analyze survey data in SPSS | spss-analysis |
-| todo | thesis-empirical-chapter | Как да напишем емпиричната част на дипломна работа | емпирична част на дипломна работа / thesis results chapter | thesis-statistics |
+| done | survey-analysis-spss | Как да обработим анкета в SPSS: стъпка по стъпка | обработка на анкета в SPSS / how to analyze survey data in SPSS | spss-analysis |
+| done | thesis-empirical-chapter | Как да напишем емпиричната част на дипломна работа | емпирична част на дипломна работа / thesis results chapter | thesis-statistics |
 | todo | t-test-spss | t-тест в SPSS: стъпка по стъпка с пример | t-тест в SPSS / t-test in SPSS | spss-analysis |
 | todo | chi-square-fisher-exact | Хи-квадрат тест: пример в SPSS и точен тест на Fisher | хи-квадрат тест / chi-square test SPSS | thesis-statistics |
 | todo | reliability-cronbach-alpha | Алфа на Кронбах в SPSS: изчисляване и тълкуване | алфа на Кронбах / Cronbach's alpha SPSS | spss-analysis |
