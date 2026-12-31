@@ -1,7 +1,9 @@
 'use client';
 
-// Cookie consent + Google Consent Mode v2 (basic mode): gtag.js and its
-// cookies load only after the visitor accepts. Until then nothing is sent.
+// Cookie consent + Google Consent Mode v2 (advanced mode): gtag.js loads on
+// every page view. Until the visitor accepts, analytics_storage is denied, so
+// Google sets no cookies and receives only cookieless pings; after "accept"
+// it switches to normal measurement with the _ga cookies.
 
 export const GA_ID = 'G-CQ58GLBGNV';
 const KEY = 'bld-consent';
@@ -46,7 +48,8 @@ export function initAnalytics() {
     ad_personalization: 'denied',
     analytics_storage: consent === 'granted' ? 'granted' : 'denied',
   });
-  if (consent === 'granted') loadGtag();
+  gtag('set', 'ads_data_redaction', true);
+  loadGtag();
 }
 
 function loadGtag() {
@@ -80,12 +83,11 @@ export function setConsent(value: Consent) {
     /* private mode: the choice lasts for this page view */
   }
   gtag('consent', 'update', { analytics_storage: value });
-  if (value === 'granted') loadGtag();
-  else deleteGaCookies();
+  if (value === 'denied') deleteGaCookies();
   window.dispatchEvent(new CustomEvent(CONSENT_EVENT, { detail: value }));
 }
 
-/** Sends a GA4 event if analytics is loaded; otherwise does nothing. */
+/** Sends a GA4 event (cookieless until the visitor accepts). */
 export function track(name: string, params: Record<string, unknown> = {}) {
   if (!loaded) return;
   gtag('event', name, params);

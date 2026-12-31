@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 import { initAnalytics } from '@/lib/consent';
 
-// Google Analytics loads only after cookie consent (see CookieConsent).
+// Google Analytics loads on every page; cookies wait for consent (see lib/consent).
 export default function GoogleAnalytics() {
   useEffect(() => {
     initAnalytics();
