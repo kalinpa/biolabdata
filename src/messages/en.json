@@ -322,7 +322,7 @@
   },
   "consent": {
     "label": "Cookies",
-    "text": "We use Google Analytics to understand how the site is used. Its cookies are stored only if you accept.",
+    "text": "We use Google Analytics cookies to understand how the site is used. You can decline them at any time.",
     "more": "Learn more",
     "accept": "Accept",
     "reject": "Decline"

@@ -83,7 +83,7 @@ export default function PrivacyPage({
               <p>Прилагаме технически и организационни мерки за защита на вашите данни, включително криптиране и сигурни сървъри.</p>
 
               <h2>8. Бисквитки</h2>
-              <p>Използваме Google Analytics с Google Consent Mode за анализ на трафика. Бисквитките на Google Analytics (напр. _ga) се запазват само след като ги приемете в банера за бисквитки. Докато не сте ги приели или ако откажете, Google Analytics не запазва бисквитки и получава само анонимни сигнали без бисквитки (напр. че страницата е посетена). Можете да промените избора си по всяко време чрез „Настройки за бисквитки“ в долната част на сайта. Сайтът пази избора ви в браузъра (localStorage), без бисквитка.</p>
+              <p>Използваме Google Analytics за анализ на трафика. Той запазва бисквитки (напр. _ga), за да разпознава повторни посещения. Ако натиснете „Отказвам“ в банера за бисквитки, бисквитките на Google Analytics се изтриват и повече не се запазват, а Google получава само анонимни сигнали без бисквитки (напр. че страницата е посетена). Можете да промените избора си по всяко време чрез „Настройки за бисквитки“ в долната част на сайта. Сайтът пази избора ви в браузъра (localStorage), без бисквитка.</p>
 
               <h2>9. Контакт</h2>
               <p>За въпроси относно вашите лични данни, свържете се с нас:</p>
@@ -143,7 +143,7 @@ export default function PrivacyPage({
               <p>We implement technical and organizational measures to protect your data, including encryption and secure servers.</p>
 
               <h2>8. Cookies</h2>
-              <p>We use Google Analytics with Google Consent Mode for traffic analysis. Google Analytics cookies (e.g. _ga) are stored only after you accept them in the cookie banner. Until you accept, or if you decline, Google Analytics stores no cookies and receives only anonymous cookieless signals (e.g. that a page was visited). You can change your choice at any time via “Cookie settings” at the bottom of the site. Your choice is stored in your browser (localStorage), not in a cookie.</p>
+              <p>We use Google Analytics for traffic analysis. It stores cookies (e.g. _ga) to recognise returning visits. If you click “Decline” in the cookie banner, the Google Analytics cookies are deleted and no longer stored, and Google receives only anonymous cookieless signals (e.g. that a page was visited). You can change your choice at any time via “Cookie settings” at the bottom of the site. Your choice is stored in your browser (localStorage), not in a cookie.</p>
 
               <h2>9. Contact</h2>
               <p>For questions about your personal data, contact us:</p>
