@@ -1,3 +1,4 @@
+import PageSchema from '@/components/PageSchema';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
@@ -17,7 +18,7 @@ export async function generateMetadata({
     locale,
     path: '/blog',
     title: t('title'),
-    description: t('subtitle'),
+    description: (await getTranslations({ locale, namespace: 'seo' }))('blog'),
   });
 }
 
@@ -32,6 +33,7 @@ export default async function BlogPage({
 
   return (
     <>
+      <PageSchema locale={locale} page="blog" />
       <PageHeader title={t('title')} subtitle={t('subtitle')} />
 
       <section className="py-16 lg:py-20">

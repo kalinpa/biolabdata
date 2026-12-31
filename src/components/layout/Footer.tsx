@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useTranslations, useLocale } from 'next-intl';
 import { Mail, MapPin } from 'lucide-react';
 import { SERVICE_LINKS } from '@/lib/service-links';
+import CookieSettingsLink from '@/components/CookieSettingsLink';
 
 export default function Footer() {
   const t = useTranslations('footer');
@@ -118,13 +119,14 @@ export default function Footer() {
         <div className="container-custom py-6">
           <div className="flex flex-col items-center justify-between gap-3 text-sm text-neutral-400 sm:flex-row">
             <p>{t('copyright', { year: currentYear })}</p>
-            <nav aria-label={t('legal')} className="flex gap-6">
+            <nav aria-label={t('legal')} className="flex flex-wrap justify-center gap-x-6 gap-y-2">
               <Link href={`/${locale}/privacy`} className="hover:text-primary-400 transition-colors duration-200">
                 {t('privacy')}
               </Link>
               <Link href={`/${locale}/terms`} className="hover:text-primary-400 transition-colors duration-200">
                 {t('terms')}
               </Link>
+              <CookieSettingsLink label={t('cookies')} className="hover:text-primary-400 transition-colors duration-200" />
             </nav>
           </div>
         </div>

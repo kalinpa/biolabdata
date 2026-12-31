@@ -9,6 +9,8 @@ import HomeBlog from '@/components/home/HomeBlog';
 import HomeReviews from '@/components/home/HomeReviews';
 import HomeCTA from '@/components/home/HomeCTA';
 import FAQSection from '@/components/sections/FAQSection';
+import JsonLd from '@/components/JsonLd';
+import { webPageSchema } from '@/lib/schema';
 
 export async function generateMetadata({
   params: { locale },
@@ -30,15 +32,17 @@ export async function generateMetadata({
   };
 }
 
-export default function HomePage({
+export default async function HomePage({
   params: { locale },
 }: {
   params: { locale: string };
 }) {
   unstable_setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: 'metadata' });
 
   return (
     <>
+      <JsonLd data={webPageSchema({ locale, path: '', name: t('title'), description: t('description') })} />
       <HomeHero locale={locale} />
       <HomeServices locale={locale} />
       <HomeDeliverables locale={locale} />

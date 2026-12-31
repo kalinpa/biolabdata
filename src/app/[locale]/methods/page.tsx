@@ -1,3 +1,4 @@
+import PageSchema from '@/components/PageSchema';
 import { Metadata } from 'next';
 import { getTranslations, unstable_setRequestLocale } from 'next-intl/server';
 import { pageMetadata } from '@/lib/seo';
@@ -25,7 +26,7 @@ export async function generateMetadata({
     locale,
     path: '/methods',
     title: t('title'),
-    description: t('subtitle'),
+    description: (await getTranslations({ locale, namespace: 'seo' }))('methods'),
   });
 }
 
@@ -98,6 +99,7 @@ export default async function MethodsPage({
 
   return (
     <>
+      <PageSchema locale={locale} page="methods" />
       <PageHeader title={t('title')} subtitle={t('subtitle')} />
 
       {/* Methods Grid */}

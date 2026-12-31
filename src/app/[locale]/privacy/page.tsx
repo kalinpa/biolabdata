@@ -1,3 +1,5 @@
+import PageSchema from '@/components/PageSchema';
+import { getTranslations } from 'next-intl/server';
 import { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
 import PageHeader from '@/components/layout/PageHeader';
@@ -7,10 +9,12 @@ export async function generateMetadata({
 }: {
   params: { locale: string };
 }): Promise<Metadata> {
+  const seo = await getTranslations({ locale, namespace: 'seo' });
   return pageMetadata({
     locale,
     path: '/privacy',
     title: locale === 'bg' ? 'Политика за поверителност' : 'Privacy Policy',
+    description: seo('privacy'),
   });
 }
 
@@ -23,6 +27,7 @@ export default function PrivacyPage({
 
   return (
     <>
+      <PageSchema locale={locale} page="privacy" />
     <PageHeader title={isBg ? 'Политика за поверителност' : 'Privacy Policy'} />
     <section className="py-16">
       <div className="container-custom">
@@ -78,7 +83,7 @@ export default function PrivacyPage({
               <p>Прилагаме технически и организационни мерки за защита на вашите данни, включително криптиране и сигурни сървъри.</p>
 
               <h2>8. Бисквитки</h2>
-              <p>Използваме бисквитки за анализ на трафика (Google Analytics). Можете да управлявате предпочитанията си за бисквитки чрез настройките на браузъра.</p>
+              <p>Използваме бисквитки на Google Analytics за анализ на трафика (напр. _ga). Те се зареждат само след като ги приемете в банера за бисквитки. Ако откажете, Google Analytics не се зарежда. Можете да промените избора си по всяко време чрез „Настройки за бисквитки“ в долната част на сайта. Сайтът пази избора ви в браузъра (localStorage), без бисквитка.</p>
 
               <h2>9. Контакт</h2>
               <p>За въпроси относно вашите лични данни, свържете се с нас:</p>
@@ -138,7 +143,7 @@ export default function PrivacyPage({
               <p>We implement technical and organizational measures to protect your data, including encryption and secure servers.</p>
 
               <h2>8. Cookies</h2>
-              <p>We use cookies for traffic analysis (Google Analytics). You can manage your cookie preferences through your browser settings.</p>
+              <p>We use Google Analytics cookies for traffic analysis (e.g. _ga). They are set only after you accept them in the cookie banner. If you decline, Google Analytics is not loaded. You can change your choice at any time via “Cookie settings” at the bottom of the site. Your choice is stored in your browser (localStorage), not in a cookie.</p>
 
               <h2>9. Contact</h2>
               <p>For questions about your personal data, contact us:</p>

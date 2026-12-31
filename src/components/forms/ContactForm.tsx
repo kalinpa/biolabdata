@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { track } from '@/lib/consent';
 import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -62,10 +63,12 @@ export default function ContactForm() {
         const result = await response.json().catch(() => ({}));
         setSubmitStatus('success');
         setViberUrl(result.viber ?? null);
+        track('generate_lead', { form: 'contact', service_type: data.serviceType || 'not_set', abv_mail: UNRELIABLE_MAIL.test(data.email) });
         setSentFromAbv(UNRELIABLE_MAIL.test(data.email));
         reset();
         // On phones, open the Viber chat straight away; the button below stays as a fallback
         if (result.viber && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+          track('viber_open', { trigger: 'auto' });
           window.location.href = result.viber;
         }
       } else {
@@ -247,6 +250,7 @@ export default function ContactForm() {
               <p className="text-sm text-green-900">{sentFromAbv ? t('viberHintAbv') : t('viberHint')}</p>
               <a
                 href={viberUrl}
+                onClick={() => track('viber_open', { trigger: 'button' })}
                 className="mt-3 inline-flex items-center justify-center gap-2 rounded-xl bg-[#7360F2] px-6 py-3 text-base font-semibold text-white transition hover:bg-[#5f4de0]"
               >
                 <MessageCircle className="w-5 h-5" />

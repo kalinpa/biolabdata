@@ -1,3 +1,5 @@
+import PageSchema from '@/components/PageSchema';
+import { getTranslations } from 'next-intl/server';
 import { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
 import PageHeader from '@/components/layout/PageHeader';
@@ -7,10 +9,12 @@ export async function generateMetadata({
 }: {
   params: { locale: string };
 }): Promise<Metadata> {
+  const seo = await getTranslations({ locale, namespace: 'seo' });
   return pageMetadata({
     locale,
     path: '/terms',
     title: locale === 'bg' ? 'Условия за ползване' : 'Terms of Service',
+    description: seo('terms'),
   });
 }
 
@@ -23,6 +27,7 @@ export default function TermsPage({
 
   return (
     <>
+      <PageSchema locale={locale} page="terms" />
     <PageHeader title={isBg ? 'Условия за ползване' : 'Terms of Service'} />
     <section className="py-16">
       <div className="container-custom">
