@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next';
+import { getTool, TOOL_SLUGS } from '@/lib/tools';
 import { getPostSlugs, getPost } from '@/lib/blog';
 import { getServiceSlugs, getServicePage } from '@/lib/services';
 
@@ -65,5 +66,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })
   );
 
-  return [...staticUrls, ...serviceUrls, ...blogUrls];
+  // Free tools (calculators)
+  const toolUrls = TOOL_SLUGS.flatMap((slug) =>
+    (['bg', 'en'] as const).flatMap((locale) => {
+      const tool = getTool(slug, locale);
+      if (!tool) return [];
+      return [
+        {
+          url: `${baseUrl}/${locale}/tools/${slug}`,
+          lastModified: tool.updated ? new Date(tool.updated) : new Date(),
+          changeFrequency: 'monthly' as const,
+          priority: 0.9,
+        },
+      ];
+    })
+  );
+
+  return [...staticUrls, ...serviceUrls, ...toolUrls, ...blogUrls];
 }
