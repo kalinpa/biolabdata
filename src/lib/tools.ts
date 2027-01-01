@@ -18,7 +18,7 @@ export type ToolPage = {
   faq: FaqItem[];
 };
 
-export const TOOL_SLUGS = ['sample-size'] as const;
+export const TOOL_SLUGS = ['sample-size', 'statistical-test'] as const;
 
 export function getTool(slug: string, locale: string): ToolPage | null {
   const file = path.join(process.cwd(), 'content', 'tools', slug, `${locale}.md`);

@@ -93,6 +93,14 @@ export default function Footer() {
                   {locale === 'bg' ? 'Калкулатор за размер на извадката' : 'Sample size calculator'}
                 </Link>
               </li>
+              <li>
+                <Link
+                  href={`/${locale}/tools/statistical-test`}
+                  className="text-sm font-medium text-accent-400 hover:text-accent-300 transition-colors duration-200"
+                >
+                  {locale === 'bg' ? 'Кой статистически тест да избера?' : 'Which statistical test?'}
+                </Link>
+              </li>
             </ul>
           </div>
 

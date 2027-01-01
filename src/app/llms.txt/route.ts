@@ -25,6 +25,8 @@ export function GET() {
     '## Free tools',
     `- [Sample size calculator](${SITE_URL}/en/tools/sample-size): surveys (Cochran), two means (exact t-test power, matches G*Power), two proportions, correlation; dropout adjustment and ready-made methods text`,
     `- [Калкулатор за размер на извадката](${SITE_URL}/bg/tools/sample-size): анкета, t-тест, два дяла, корелация; на български`,
+    `- [Which statistical test should I use?](${SITE_URL}/en/tools/statistical-test): interactive test selector (20 tests: t-tests, ANOVA, non-parametric, chi-square, McNemar, correlation, regression, survival) with assumptions, SPSS menu paths, R code and reporting templates`,
+    `- [Кой статистически тест да избера?](${SITE_URL}/bg/tools/statistical-test): интерактивен помощник за избор на тест, с условия, меню в SPSS, код в R и шаблон за докладване; на български`,
     '',
     '## Articles (English)',
     ...en.map((p) => `- [${p.title}](${SITE_URL}/en/blog/${p.slug}): ${p.description}`),
