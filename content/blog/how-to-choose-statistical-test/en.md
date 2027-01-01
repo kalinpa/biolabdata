@@ -2,6 +2,7 @@
 title: "How to Choose a Statistical Test: A Guide with a Decision Table"
 description: "How to choose the right statistical test for a dissertation or paper: four questions, a decision table, assumptions, common mistakes and what to report."
 date: "2026-12-26"
+updated: "2027-01-02"
 author: "Kalin"
 category: "Statistical methods"
 image: "/blog/how-to-choose-statistical-test.webp"
@@ -89,6 +90,8 @@ Every test has assumptions. If they are seriously violated, p-values and confide
 **Expected counts.** The chi-square test assumes expected counts of at least 5 in every cell (or in at least 80% of cells, with none below 1). If not, use Fisher's exact test.
 
 ## Statistical test decision table
+
+If you prefer to reach the answer step by step, use our free [statistical test selector](/en/tools/statistical-test). It asks the same questions one at a time and shows the assumptions, the SPSS menu path and a reporting template.
 
 The table summarises the most common situations. The first column is the type of outcome variable.
 
