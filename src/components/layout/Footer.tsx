@@ -85,6 +85,14 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
+              <li className="pt-2">
+                <Link
+                  href={`/${locale}/tools/sample-size`}
+                  className="text-sm font-medium text-accent-400 hover:text-accent-300 transition-colors duration-200"
+                >
+                  {locale === 'bg' ? 'Калкулатор за размер на извадката' : 'Sample size calculator'}
+                </Link>
+              </li>
             </ul>
           </div>
 

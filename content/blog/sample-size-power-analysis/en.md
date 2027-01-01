@@ -2,6 +2,7 @@
 title: "Sample Size and Power Analysis: How Many Participants You Need"
 description: "How to calculate sample size with a power analysis: alpha, power, effect size, ready-made tables, G*Power steps and a template for your dissertation."
 date: "2026-12-26"
+updated: "2027-01-01"
 author: "Kalin"
 category: "Study design"
 image: "/blog/sample-size-power-analysis.webp"
@@ -28,6 +29,8 @@ faq:
 ---
 
 Sample size is calculated **before** data collection with a power analysis. You set the significance level (usually α = 0.05), the desired power (usually 80% or 90%) and the expected effect size, and software such as G*Power tells you how many participants you need. For example, to detect a medium effect (d = 0.5) between two groups with a t-test at 80% power, you need **64 participants per group**, plus a margin for dropout.
+
+You can calculate the sample size for your own study with our free [sample size calculator](/en/tools/sample-size). It gives the same results as G*Power for t-tests, plus ready-made text for the Methods section.
 
 An insufficient sample is [one of the five most common statistical mistakes in dissertations](/en/blog/5-common-statistical-errors). An underpowered study often fails to detect a real effect, and when it does find a significant result, the effect is usually overestimated. That is why more and more scientific committees, ethics boards and journals ask for a sample size justification already in the protocol.
 
@@ -127,7 +130,7 @@ The last step is often skipped, but it is decisive. A calculated sample that can
 
 **A one-sided test** (for example "the new treatment is better") needs a smaller sample: at d = 0.5 and 80% power, 51 instead of 64 participants per group. It is only justified if a result in the opposite direction truly does not matter and you planned it in advance. Most reviewers and ethics boards expect a two-sided test, so use it by default.
 
-**Unequal groups.** Sometimes it is easier to recruit more patients into one group, for example more controls. Equal allocation is the most efficient. At d = 0.5 and 80% power you need 128 participants in total with a 1:1 ratio, 144 with 2:1 (48 and 96) and 171 with 3:1 (43 and 128). Ratios above 3:1 are rarely worth it, because they add many participants for little extra power.
+**Unequal groups.** Sometimes it is easier to recruit more patients into one group, for example more controls. Equal allocation is the most efficient. At d = 0.5 and 80% power you need 128 participants in total with a 1:1 ratio, 144 with 2:1 (48 and 96) and 172 with 3:1 (43 and 129). Ratios above 3:1 are rarely worth it, because they add many participants for little extra power.
 
 ## How to calculate sample size in G*Power
 
